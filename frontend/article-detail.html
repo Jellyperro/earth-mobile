@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 姓名：傅若涵 | 学号：24001010929 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章详情 · 户外生态自然科普</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body>
+  <div class="fu_page">
+    <header class="fu_header">
+      <div class="fu_header_inner">
+        <a class="fu_brand" href="index.html">
+          <span class="fu_brand_mark">生态</span>
+          <span class="fu_brand_text">户外生态自然科普</span>
+        </a>
+        <nav class="fu_nav">
+          <a href="index.html">首页</a>
+          <a href="species.html">物种图鉴</a>
+          <a href="articles.html" class="fu_active">科普文章</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="fu_detail">
+        <div class="fu_breadcrumb">
+          <a href="index.html">首页</a> / <a href="articles.html">科普文章</a> / 文章详情
+        </div>
+
+        <div id="fu_article_detail">
+          <div class="fu_empty">正在加载文章内容...</div>
+        </div>
+
+        <section class="fu_comments">
+          <h2 class="fu_section_title" id="fu_comment_count" style="font-size: 22px;">全部评论</h2>
+          <div class="fu_comment_list" id="fu_comment_list">
+            <div class="fu_empty">正在加载评论...</div>
+          </div>
+
+          <form class="fu_comment_form" id="fu_comment_form">
+            <div class="fu_form_row">
+              <select class="fu_select" id="fu_comment_user">
+                <option value="">正在加载用户...</option>
+              </select>
+            </div>
+            <textarea class="fu_textarea" id="fu_comment_content" maxlength="500" placeholder="写下你的观察笔记或疑问（不超过 500 字）"></textarea>
+            <div class="fu_form_row" style="justify-content: flex-end;">
+              <button class="fu_btn" type="submit" id="fu_comment_submit">发表评论</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="fu_footer">
+      <div class="fu_footer_inner">
+        <span>户外生态自然科普 · 傅若涵 · 24001010929</span>
+        <span>理性观察，友善出行</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/fu_api.js"></script>
+  <script src="js/fu_article_detail.js"></script>
+</body>
+</html>

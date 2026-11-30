@@ -1,0 +1,17 @@
+{
+  "name": "fu-nature-ecology",
+  "version": "1.0.0",
+  "description": "户外自然生态科普网站 - 傅若涵 24001010929",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "傅若涵",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mysql2": "^3.26.0"
+  }
+}

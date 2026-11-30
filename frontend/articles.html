@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- 姓名：傅若涵 | 学号：24001010929 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科普文章 · 户外生态自然科普</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body>
+  <div class="fu_page">
+    <header class="fu_header">
+      <div class="fu_header_inner">
+        <a class="fu_brand" href="index.html">
+          <span class="fu_brand_mark">生态</span>
+          <span class="fu_brand_text">户外生态自然科普</span>
+        </a>
+        <nav class="fu_nav">
+          <a href="index.html">首页</a>
+          <a href="species.html">物种图鉴</a>
+          <a href="articles.html" class="fu_active">科普文章</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="fu_page_head">
+        <span class="fu_eyebrow">Field Notes</span>
+        <h1 class="fu_page_title" style="margin-top: 20px;">科普文章</h1>
+        <p class="fu_page_desc">来自山野一线的观察笔记：怎么观鸟、怎么看岩层、怎么在夜里寻找昆虫，以及为什么要给自然留出距离。</p>
+      </section>
+
+      <section class="fu_section" style="padding-top: 10px;">
+        <div class="fu_toolbar">
+          <div class="fu_chips" id="fu_article_chips">
+            <span class="fu_chip fu_active">正在加载主题...</span>
+          </div>
+          <form class="fu_search" id="fu_article_search">
+            <input class="fu_input" id="fu_article_keyword" type="text" placeholder="搜索文章标题或摘要" maxlength="30">
+            <button class="fu_btn" type="submit">搜索</button>
+          </form>
+        </div>
+
+        <div class="fu_article_list" id="fu_article_list">
+          <div class="fu_empty">正在加载科普文章...</div>
+        </div>
+        <div class="fu_pagination" id="fu_article_pager"></div>
+      </section>
+    </main>
+
+    <footer class="fu_footer">
+      <div class="fu_footer_inner">
+        <span>户外生态自然科普 · 傅若涵 · 24001010929</span>
+        <span>文章数据来自 fu_articles 数据表</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/fu_api.js"></script>
+  <script src="js/fu_articles.js"></script>
+</body>
+</html>
