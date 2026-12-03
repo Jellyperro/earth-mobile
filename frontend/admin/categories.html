@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+管理端分类管理：分类列表、关键词搜索、分页、新增、编辑、删除
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="地球观测站管理端分类管理：维护观测分类的名称、标识、简介与排序。">
+  <title>分类管理 / 地球观测站 · 管理端</title>
+  <link rel="stylesheet" href="../css/fu_style.css">
+</head>
+<body data-fu-admin-page="categories">
+  <div class="fu_admin_layout">
+    <aside class="fu_sidebar" id="fu_admin_sidebar" aria-label="管理端侧边栏"></aside>
+
+    <div class="fu_admin_body">
+      <header class="fu_admin_topbar" id="fu_admin_topbar"></header>
+
+      <main class="fu_admin_main">
+        <div class="fu_admin_toolbar">
+          <form class="fu_admin_filters" id="fu_categories_search_form" role="search">
+            <input class="fu_input" type="search" id="fu_categories_keyword" placeholder="搜索名称 / 标识 / 描述" maxlength="50">
+            <button class="fu_btn fu_btn_secondary fu_btn_sm" type="submit">搜索</button>
+          </form>
+          <button class="fu_btn fu_btn_primary fu_btn_sm" type="button" id="fu_categories_add">+ 新增分类</button>
+        </div>
+
+        <div class="fu_admin_meta" id="fu_categories_meta">正在加载分类列表…</div>
+
+        <div class="fu_table_wrap">
+          <table class="fu_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>名称</th>
+                <th>slug</th>
+                <th>描述</th>
+                <th>排序</th>
+                <th>影像数</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="fu_categories_tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="fu_categories_pagination"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="fu_modal_mask" id="fu_category_modal" aria-hidden="true">
+    <div class="fu_modal" role="dialog" aria-modal="true" aria-labelledby="fu_category_modal_title">
+      <div class="fu_modal_head">
+        <h3 id="fu_category_modal_title">新增分类</h3>
+        <button class="fu_modal_close" type="button" data-fu-close="fu_category_modal" aria-label="关闭">
+          <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="fu_modal_body">
+        <form id="fu_category_form" novalidate>
+          <div class="fu_field">
+            <label class="fu_label" for="fu_cat_name">分类名称 *</label>
+            <input class="fu_input" type="text" id="fu_cat_name" maxlength="32" placeholder="不超过 32 个字符">
+            <div class="fu_form_error"></div>
+          </div>
+
+          <div class="fu_form_row">
+            <div class="fu_field">
+              <label class="fu_label" for="fu_cat_slug">分类标识 slug *</label>
+              <input class="fu_input" type="text" id="fu_cat_slug" maxlength="32" placeholder="1-32 位字母、数字、下划线或连字符">
+              <div class="fu_form_error"></div>
+            </div>
+            <div class="fu_field">
+              <label class="fu_label" for="fu_cat_sort">排序值</label>
+              <input class="fu_input" type="number" id="fu_cat_sort" step="1" value="0" placeholder="数字越小越靠前">
+              <div class="fu_form_error"></div>
+            </div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_cat_description">分类描述</label>
+            <textarea class="fu_textarea" id="fu_cat_description" rows="4" maxlength="255" placeholder="不超过 255 个字符"></textarea>
+            <div class="fu_form_error"></div>
+          </div>
+
+          <div class="fu_form_error" id="fu_cat_form_error" role="alert"></div>
+        </form>
+      </div>
+      <div class="fu_modal_foot">
+        <button class="fu_btn fu_btn_secondary fu_btn_sm" type="button" data-fu-close="fu_category_modal">取消</button>
+        <button class="fu_btn fu_btn_primary fu_btn_sm" type="submit" form="fu_category_form" id="fu_cat_submit">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/fu_common.js"></script>
+  <script src="../js/fu_admin.js"></script>
+  <script src="../js/fu_admin_categories.js"></script>
+</body>
+</html>

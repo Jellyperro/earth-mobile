@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+管理端影像管理：影像列表、关键词与分类筛选、分页、新增、编辑、删除
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="地球观测站管理端影像管理：维护卫星影像的分类、拍摄信息与上架状态。">
+  <title>影像管理 / 地球观测站 · 管理端</title>
+  <link rel="stylesheet" href="../css/fu_style.css">
+</head>
+<body data-fu-admin-page="images">
+  <div class="fu_admin_layout">
+    <aside class="fu_sidebar" id="fu_admin_sidebar" aria-label="管理端侧边栏"></aside>
+
+    <div class="fu_admin_body">
+      <header class="fu_admin_topbar" id="fu_admin_topbar"></header>
+
+      <main class="fu_admin_main">
+        <div class="fu_admin_toolbar">
+          <form class="fu_admin_filters" id="fu_images_search_form" role="search">
+            <input class="fu_input" type="search" id="fu_images_keyword" placeholder="搜索标题 / 地点 / 卫星" maxlength="50">
+            <select class="fu_select" id="fu_images_category" aria-label="按分类筛选">
+              <option value="">全部分类</option>
+            </select>
+            <button class="fu_btn fu_btn_secondary fu_btn_sm" type="submit">搜索</button>
+          </form>
+          <button class="fu_btn fu_btn_primary fu_btn_sm" type="button" id="fu_images_add">+ 新增影像</button>
+        </div>
+
+        <div class="fu_admin_meta" id="fu_images_meta">正在加载影像列表…</div>
+
+        <div class="fu_table_wrap">
+          <table class="fu_table">
+            <thead>
+              <tr>
+                <th>缩略图</th>
+                <th>标题</th>
+                <th>分类</th>
+                <th>卫星</th>
+                <th>地点</th>
+                <th>拍摄日期</th>
+                <th>浏览量</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="fu_images_tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="fu_images_pagination"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="fu_modal_mask" id="fu_image_modal" aria-hidden="true">
+    <div class="fu_modal fu_modal_lg" role="dialog" aria-modal="true" aria-labelledby="fu_image_modal_title">
+      <div class="fu_modal_head">
+        <h3 id="fu_image_modal_title">新增影像</h3>
+        <button class="fu_modal_close" type="button" data-fu-close="fu_image_modal" aria-label="关闭">
+          <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="fu_modal_body">
+        <form id="fu_image_form" novalidate>
+          <div class="fu_field">
+            <label class="fu_label" for="fu_img_title">影像标题 *</label>
+            <input class="fu_input" type="text" id="fu_img_title" maxlength="100" placeholder="不超过 100 个字符">
+            <div class="fu_form_error"></div>
+          </div>
+
+          <div class="fu_form_row">
+            <div class="fu_field">
+              <label class="fu_label" for="fu_img_category">所属分类 *</label>
+              <select class="fu_select" id="fu_img_category">
+                <option value="">请选择分类</option>
+              </select>
+              <div class="fu_form_error"></div>
+            </div>
+            <div class="fu_field">
+              <label class="fu_label" for="fu_img_satellite">拍摄卫星</label>
+              <input class="fu_input" type="text" id="fu_img_satellite" maxlength="50" placeholder="如 Terra / MODIS">
+              <div class="fu_form_error"></div>
+            </div>
+          </div>
+
+          <div class="fu_form_row">
+            <div class="fu_field">
+              <label class="fu_label" for="fu_img_location">拍摄地点</label>
+              <input class="fu_input" type="text" id="fu_img_location" maxlength="100" placeholder="如 格陵兰冰盖东南缘">
+              <div class="fu_form_error"></div>
+            </div>
+            <div class="fu_field">
+              <label class="fu_label" for="fu_img_captured">拍摄日期</label>
+              <input class="fu_input" type="date" id="fu_img_captured">
+              <div class="fu_form_error"></div>
+            </div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_img_image_pick">图片路径 *</label>
+            <select class="fu_select" id="fu_img_image_pick" aria-label="从本地图片中选择"></select>
+            <input class="fu_input" type="text" id="fu_img_image" maxlength="255" placeholder="/images/fu_img_earth_full.jpg" style="margin-top:10px;">
+            <div class="fu_form_error"></div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_img_description">影像简介</label>
+            <textarea class="fu_textarea" id="fu_img_description" rows="4" placeholder="描述影像中的地表特征与观测意义"></textarea>
+            <div class="fu_form_error"></div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_img_status">状态</label>
+            <select class="fu_select" id="fu_img_status">
+              <option value="1">上架</option>
+              <option value="0">下架</option>
+            </select>
+            <div class="fu_form_error"></div>
+          </div>
+
+          <div class="fu_form_error" id="fu_img_form_error" role="alert"></div>
+        </form>
+      </div>
+      <div class="fu_modal_foot">
+        <button class="fu_btn fu_btn_secondary fu_btn_sm" type="button" data-fu-close="fu_image_modal">取消</button>
+        <button class="fu_btn fu_btn_primary fu_btn_sm" type="submit" form="fu_image_form" id="fu_img_submit">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/fu_common.js"></script>
+  <script src="../js/fu_admin.js"></script>
+  <script src="../js/fu_admin_images.js"></script>
+</body>
+</html>

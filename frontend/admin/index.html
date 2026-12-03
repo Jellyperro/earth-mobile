@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+管理端仪表盘：数据总览、分类分布与近 7 天新增影像图表、最新影像、快捷入口
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="地球观测站管理端仪表盘：查看站点数据总览、分类分布与最新影像。">
+  <title>仪表盘 / 地球观测站 · 管理端</title>
+  <link rel="stylesheet" href="../css/fu_style.css">
+</head>
+<body data-fu-admin-page="dashboard">
+  <div class="fu_admin_layout">
+    <aside class="fu_sidebar" id="fu_admin_sidebar" aria-label="管理端侧边栏"></aside>
+
+    <div class="fu_admin_body">
+      <header class="fu_admin_topbar" id="fu_admin_topbar"></header>
+
+      <main class="fu_admin_main">
+        <div id="fu_dash_alert"></div>
+
+        <section class="fu_stat_grid fu_stat_grid_five" aria-label="站点数据总览">
+          <article class="fu_stat_card">
+            <div class="fu_stat_card_label">
+              <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-camera"></use></svg>
+              Images / 影像总数
+            </div>
+            <div class="fu_stat_card_value" id="fu_dash_images">—</div>
+            <div class="fu_stat_card_trend">全部影像（含下架）</div>
+          </article>
+          <article class="fu_stat_card">
+            <div class="fu_stat_card_label">
+              <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-bookmark"></use></svg>
+              Stories / 故事总数
+            </div>
+            <div class="fu_stat_card_value" id="fu_dash_stories">—</div>
+            <div class="fu_stat_card_trend">全部地球故事</div>
+          </article>
+          <article class="fu_stat_card">
+            <div class="fu_stat_card_label">
+              <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-user"></use></svg>
+              Users / 用户总数
+            </div>
+            <div class="fu_stat_card_value" id="fu_dash_users">—</div>
+            <div class="fu_stat_card_trend">注册观测者账号</div>
+          </article>
+          <article class="fu_stat_card">
+            <div class="fu_stat_card_label">
+              <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-bookmark"></use></svg>
+              Favorites / 收藏总数
+            </div>
+            <div class="fu_stat_card_value" id="fu_dash_favorites">—</div>
+            <div class="fu_stat_card_trend">全站影像收藏量</div>
+          </article>
+          <article class="fu_stat_card">
+            <div class="fu_stat_card_label">
+              <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-chart"></use></svg>
+              Views / 总浏览量
+            </div>
+            <div class="fu_stat_card_value" id="fu_dash_views">—</div>
+            <div class="fu_stat_card_trend">影像浏览累计</div>
+          </article>
+        </section>
+
+        <section class="fu_admin_chart_grid" aria-label="数据图表">
+          <article class="fu_admin_panel">
+            <div class="fu_admin_panel_head">
+              <h2>各分类影像数量</h2>
+              <span>Category Distribution</span>
+            </div>
+            <div class="fu_admin_chart" id="fu_dash_chart_category"></div>
+          </article>
+          <article class="fu_admin_panel">
+            <div class="fu_admin_panel_head">
+              <h2>近 7 天新增影像</h2>
+              <span>Recent 7 Days</span>
+            </div>
+            <div class="fu_admin_chart" id="fu_dash_chart_recent"></div>
+          </article>
+        </section>
+
+        <section class="fu_admin_panel" aria-label="最新影像">
+          <div class="fu_admin_panel_head">
+            <h2>最新影像</h2>
+            <a class="fu_admin_panel_link" href="images.html">全部影像 →</a>
+          </div>
+          <div class="fu_table_wrap">
+            <table class="fu_table">
+              <thead>
+                <tr>
+                  <th>缩略图</th>
+                  <th>标题</th>
+                  <th>分类</th>
+                  <th>卫星</th>
+                  <th>拍摄日期</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="fu_dash_latest_body">
+                <tr><td colspan="6" class="fu_admin_table_state"><span class="fu_admin_table_empty">正在加载最新影像</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="fu_admin_quick_grid" aria-label="快捷入口">
+          <a class="fu_admin_quick_card" href="images.html">
+            <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-camera"></use></svg>
+            <h3>影像管理</h3>
+            <p>维护影像标题、分类、卫星与上架状态。</p>
+          </a>
+          <a class="fu_admin_quick_card" href="stories.html">
+            <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-bookmark"></use></svg>
+            <h3>故事管理</h3>
+            <p>编辑地球故事摘要、正文与发布时间。</p>
+          </a>
+          <a class="fu_admin_quick_card" href="categories.html">
+            <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-menu"></use></svg>
+            <h3>分类管理</h3>
+            <p>调整观测分类名称、标识与排序。</p>
+          </a>
+          <a class="fu_admin_quick_card" href="users.html">
+            <svg class="fu_icon" aria-hidden="true"><use href="../fonts/icons.svg#fu-icon-user"></use></svg>
+            <h3>用户管理</h3>
+            <p>管理观测者账号、角色与启用状态。</p>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/fu_common.js"></script>
+  <script src="../js/fu_admin.js"></script>
+  <script src="../vendor/echarts.min.js"></script>
+  <script src="../js/fu_admin_dashboard.js"></script>
+</body>
+</html>
