@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+登录页：居中卡片式表单、密码显示切换、站内回跳
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="登录地球观测站 TERRA OBSERVATORY，同步你的收藏与观测笔记。">
+  <title>登录 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="login">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main fu_auth_main">
+    <div class="fu_auth_orbit" aria-hidden="true"></div>
+
+    <div class="fu_container fu_auth_container">
+      <section class="fu_auth_card" aria-labelledby="fu_login_title">
+        <span class="fu_eyebrow">Observer Access / 观测者入口</span>
+        <h1 id="fu_login_title">登录地球观测站</h1>
+        <p class="fu_auth_sub">登录后可收藏卫星影像、发表观测笔记，并在「我的」中管理个人资料。</p>
+
+        <form class="fu_auth_form" id="fu_login_form" novalidate>
+          <div class="fu_field">
+            <label class="fu_label" for="fu_login_username">用户名</label>
+            <input class="fu_input" type="text" id="fu_login_username" name="username"
+              autocomplete="username" maxlength="20" placeholder="3-20 位字母、数字或下划线">
+            <div class="fu_form_error" id="fu_login_username_error"></div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_login_password">密码</label>
+            <div class="fu_password_wrap">
+              <input class="fu_input" type="password" id="fu_login_password" name="password"
+                autocomplete="current-password" maxlength="64" placeholder="请输入登录密码">
+              <button class="fu_password_toggle" type="button" id="fu_login_pwd_toggle"
+                aria-label="显示密码" aria-pressed="false">显示</button>
+            </div>
+            <div class="fu_form_error" id="fu_login_password_error"></div>
+          </div>
+
+          <div class="fu_form_error fu_auth_error" id="fu_login_error" role="alert"></div>
+
+          <button class="fu_btn fu_btn_primary fu_btn_block" type="submit" id="fu_login_submit">登录</button>
+
+          <div class="fu_auth_links">
+            <span>还没有账号？<a href="register.html">立即注册</a></span>
+            <a href="index.html">返回首页</a>
+          </div>
+        </form>
+
+        <div class="fu_auth_foot">
+          <a href="images.html">先去影像库逛逛 →</a>
+          <span>TERRA OBSERVATORY</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_login.js"></script>
+</body>
+</html>

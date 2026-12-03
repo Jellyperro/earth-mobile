@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+注册页：账号信息表单、逐项校验、注册后自动登录
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="注册地球观测站 TERRA OBSERVATORY 观测者账号，收藏卫星影像并参与讨论。">
+  <title>注册 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="register">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main fu_auth_main">
+    <div class="fu_auth_orbit" aria-hidden="true"></div>
+
+    <div class="fu_container fu_auth_container">
+      <section class="fu_auth_card fu_auth_card_wide" aria-labelledby="fu_register_title">
+        <span class="fu_eyebrow">Observer Sign Up / 观测者注册</span>
+        <h1 id="fu_register_title">成为地球观测者</h1>
+        <p class="fu_auth_sub">创建账号后即可收藏影像、发表评论，在每次轨道视角中留下自己的观测笔记。</p>
+
+        <form class="fu_auth_form" id="fu_register_form" novalidate>
+          <div class="fu_field">
+            <label class="fu_label" for="fu_reg_username">用户名</label>
+            <input class="fu_input" type="text" id="fu_reg_username" name="username"
+              autocomplete="username" maxlength="20" placeholder="3-20 位字母、数字或下划线">
+            <div class="fu_form_error" id="fu_reg_username_error"></div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_reg_nickname">昵称</label>
+            <input class="fu_input" type="text" id="fu_reg_nickname" name="nickname"
+              autocomplete="nickname" maxlength="20" placeholder="1-20 个字符，将展示在评论与个人中心">
+            <div class="fu_form_error" id="fu_reg_nickname_error"></div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_reg_email">邮箱（选填）</label>
+            <input class="fu_input" type="email" id="fu_reg_email" name="email"
+              autocomplete="email" maxlength="64" placeholder="name@example.com">
+            <div class="fu_form_error" id="fu_reg_email_error"></div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_reg_password">密码</label>
+            <input class="fu_input" type="password" id="fu_reg_password" name="password"
+              autocomplete="new-password" maxlength="64" placeholder="不少于 6 位">
+            <div class="fu_form_error" id="fu_reg_password_error"></div>
+          </div>
+
+          <div class="fu_field">
+            <label class="fu_label" for="fu_reg_confirm">确认密码</label>
+            <input class="fu_input" type="password" id="fu_reg_confirm" name="confirm"
+              autocomplete="new-password" maxlength="64" placeholder="请再次输入密码">
+            <div class="fu_form_error" id="fu_reg_confirm_error"></div>
+          </div>
+
+          <div class="fu_terms_row">
+            <label class="fu_check" for="fu_reg_terms">
+              <input type="checkbox" id="fu_reg_terms" name="terms">
+              <span>我已阅读并同意《观测者服务条款》与《隐私说明》</span>
+            </label>
+            <div class="fu_form_error" id="fu_reg_terms_error"></div>
+          </div>
+
+          <div class="fu_form_error fu_auth_error" id="fu_register_error" role="alert"></div>
+
+          <button class="fu_btn fu_btn_primary fu_btn_block" type="submit" id="fu_register_submit">注册</button>
+
+          <div class="fu_auth_links">
+            <span>已有账号？<a href="login.html">去登录</a></span>
+            <a href="index.html">返回首页</a>
+          </div>
+        </form>
+
+        <div class="fu_auth_foot">
+          <a href="about.html">了解站点说明 →</a>
+          <span>TERRA OBSERVATORY</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_register.js"></script>
+</body>
+</html>
