@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+故事详情：封面、正文分段渲染、页内评论与相关故事
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="阅读地球故事：卫星影像背后的科学叙事。">
+  <title>故事详情 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="story-detail">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main">
+    <article class="fu_article">
+      <div class="fu_container">
+        <nav class="fu_breadcrumb" aria-label="面包屑" style="justify-content:center;">
+          <a href="index.html">首页</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <a href="stories.html">地球故事</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <span id="fu_breadcrumb_title">故事详情</span>
+        </nav>
+
+        <div class="fu_article_head">
+          <span class="fu_eyebrow" id="fu_story_category">地球故事</span>
+          <h1 id="fu_story_title">正在加载故事…</h1>
+          <div class="fu_article_meta">
+            <span id="fu_story_author">作者：—</span>
+            <span id="fu_story_date">发布时间：—</span>
+            <span id="fu_story_views">阅读：—</span>
+          </div>
+        </div>
+
+        <div class="fu_article_cover">
+          <div class="fu_skeleton" id="fu_story_cover_skeleton" style="position:absolute;inset:0;"></div>
+          <img id="fu_story_cover" class="fu_hidden" alt="故事封面">
+        </div>
+
+        <div class="fu_article_body">
+          <div class="fu_article_content" id="fu_story_content">
+            <p>正在加载正文…</p>
+          </div>
+          <div id="fu_comments_mount"></div>
+        </div>
+      </div>
+    </article>
+
+    <section class="fu_section" style="padding-top:0;">
+      <div class="fu_container">
+        <div class="fu_related" id="fu_related_wrap">
+          <div class="fu_sec_head">
+            <div>
+              <span class="fu_eyebrow">Related / 相关阅读</span>
+              <h2>同类主题的故事</h2>
+            </div>
+            <a class="fu_sec_link" href="stories.html">全部故事 →</a>
+          </div>
+          <div class="fu_grid fu_grid_3" id="fu_related_grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_story_detail.js"></script>
+</body>
+</html>

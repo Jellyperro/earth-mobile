@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+关于本站：站点介绍、数据来源、内容分类与技术说明（静态页面）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="关于地球观测站：站点定位、数据来源说明、内容分类与技术实现。">
+  <title>关于本站 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="about">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main">
+    <section class="fu_page_head">
+      <div class="fu_container">
+        <nav class="fu_breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <span>关于本站</span>
+        </nav>
+        <span class="fu_eyebrow">About / 关于本站</span>
+        <h1>在轨道高度阅读地球</h1>
+        <p>地球观测站是一个以卫星对地观测为主题的中文科普站点，尝试把遥感影像里的颜色、纹理与变化，翻译成普通读者可以理解的科学叙事。</p>
+      </div>
+    </section>
+
+    <section class="fu_section">
+      <div class="fu_container">
+        <div class="fu_about_intro">
+          <div>
+            <span class="fu_eyebrow">Introduction / 站点介绍</span>
+            <h2>从一张影像开始理解行星</h2>
+            <p>卫星每天绕地球飞行十余圈，用多光谱传感器记录地表反射与辐射。那些看似抽象的色块，其实是森林、冰川、海洋与城市在特定时刻的状态。</p>
+            <p>本站围绕八个观测主题组织内容：既可以按分类浏览影像，也可以阅读影像背后的故事；登录后还能收藏影像、参与评论，并使用 AI 解读辅助理解画面信息。</p>
+            <ul class="fu_about_list">
+              <li>以影像为主体，强调拍摄卫星、地点与时间等可核对的元信息。</li>
+              <li>以故事为补充，把遥感术语转写为可阅读的科普叙述。</li>
+              <li>以克制的深色视觉呈现内容，让影像本身成为页面的主角。</li>
+            </ul>
+          </div>
+          <div class="fu_about_media">
+            <img src="images/fu_img_earth_full.jpg" alt="地球全景卫星影像" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fu_section" id="fu_data_source" style="background:#0b1017;border-top:1px solid var(--fu-line);border-bottom:1px solid var(--fu-line);">
+      <div class="fu_container">
+        <div class="fu_sec_head">
+          <div>
+            <span class="fu_eyebrow">Data Source / 数据来源</span>
+            <h2>影像与数据说明</h2>
+            <p>站内影像与故事用于课程教学与演示，来源与使用方式如下。</p>
+          </div>
+        </div>
+        <div class="fu_grid fu_grid_3">
+          <div class="fu_panel">
+            <span class="fu_eyebrow">01 / 影像</span>
+            <h3 class="fu_serif" style="font-size:20px;margin:12px 0 10px;">对地观测影像的教学整理</h3>
+            <p class="fu_muted fu_text_sm">站内影像为公开对地观测资料的教学整理版本，覆盖地球全景、大气、野火、海洋、冰川、火山、城市与极光等主题，仅用于教学演示。</p>
+          </div>
+          <div class="fu_panel">
+            <span class="fu_eyebrow">02 / 标注</span>
+            <h3 class="fu_serif" style="font-size:20px;margin:12px 0 10px;">元信息逐条标注</h3>
+            <p class="fu_muted fu_text_sm">每幅影像标注拍摄卫星、拍摄地点与拍摄时间；不同平台的轨道高度、重访周期与空间分辨率不同，解读时需结合具体传感器理解。</p>
+          </div>
+          <div class="fu_panel">
+            <span class="fu_eyebrow">03 / 内容</span>
+            <h3 class="fu_serif" style="font-size:20px;margin:12px 0 10px;">故事为原创科普写作</h3>
+            <p class="fu_muted fu_text_sm">站内故事围绕影像展开，由本站作者撰写，用于解释自然过程与观测方法；浏览量、收藏与评论为站点业务数据。</p>
+          </div>
+        </div>
+        <div class="fu_alert fu_alert_info" style="margin-top:24px;">
+          本站点不提供原始遥感数据下载，也不构成任何形式的科研数据发布平台；如需用于研究，请前往对应的公开对地观测数据机构获取原始产品。
+        </div>
+      </div>
+    </section>
+
+    <section class="fu_section">
+      <div class="fu_container">
+        <div class="fu_sec_head">
+          <div>
+            <span class="fu_eyebrow">Categories / 内容分类</span>
+            <h2>八个观测主题</h2>
+            <p>分类既是影像库的筛选维度，也是首页与故事内容的组织方式。</p>
+          </div>
+          <a class="fu_sec_link" href="images.html">进入影像库 →</a>
+        </div>
+
+        <div class="fu_grid fu_grid_4">
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-earth"></use></svg>
+            <h3>地球全景</h3>
+            <p>从轨道高度俯瞰整颗行星，观察云系、陆地与海洋的整体分布。</p>
+          </div>
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-chart"></use></svg>
+            <h3>大气与气候</h3>
+            <p>台风眼墙、云带与大气环流，记录天气系统的尺度与结构。</p>
+          </div>
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-satellite"></use></svg>
+            <h3>野火监测</h3>
+            <p>旱季火点与烟羽在短波红外波段中格外清晰，用于追踪火情与排放。</p>
+          </div>
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-camera"></use></svg>
+            <h3>海洋与水体</h3>
+            <p>藻华、洋流与河口羽流，呈现水体颜色与悬浮物的时空变化。</p>
+          </div>
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-bookmark"></use></svg>
+            <h3>冰川与极地</h3>
+            <p>冰盖边缘、海冰范围与冰川融水湖泊，是气候变化的敏感指示器。</p>
+          </div>
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-chart"></use></svg>
+            <h3>火山与地质</h3>
+            <p>火山羽流、熔岩流与地质构造，在轨道视角下呈现清晰的形态。</p>
+          </div>
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-user"></use></svg>
+            <h3>城市与人类</h3>
+            <p>夜间灯光勾勒城市边界与交通网络，反映人类活动的空间格局。</p>
+          </div>
+          <div class="fu_panel fu_nav_card">
+            <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-search"></use></svg>
+            <h3>极光与夜空</h3>
+            <p>极光椭圆与夜侧大气发光，展示太阳风与地磁场的相互作用。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fu_section" id="fu_tech" style="background:#0b1017;border-top:1px solid var(--fu-line);">
+      <div class="fu_container">
+        <div class="fu_sec_head">
+          <div>
+            <span class="fu_eyebrow">Technology / 技术说明</span>
+            <h2>原生技术栈实现</h2>
+            <p>全站不依赖任何第三方前端框架与 CDN，所有静态资源本地存放，可在离线环境下完整浏览。</p>
+          </div>
+        </div>
+
+        <div class="fu_grid fu_grid_3">
+          <div class="fu_panel">
+            <svg class="fu_icon" aria-hidden="true" style="color:var(--fu-accent);width:22px;height:22px;"><use href="fonts/icons.svg#fu-icon-camera"></use></svg>
+            <h3 class="fu_serif" style="font-size:20px;margin:12px 0 8px;">前端</h3>
+            <p class="fu_muted fu_text_sm">原生 HTML、CSS 与 JavaScript，页面通过 fetch 调用 /api 接口；视觉上使用深色天文观测站风格，轮播、筛选、分页与评论校验均由原生脚本实现。</p>
+          </div>
+          <div class="fu_panel">
+            <svg class="fu_icon" aria-hidden="true" style="color:var(--fu-accent);width:22px;height:22px;"><use href="fonts/icons.svg#fu-icon-satellite"></use></svg>
+            <h3 class="fu_serif" style="font-size:20px;margin:12px 0 8px;">后端</h3>
+            <p class="fu_muted fu_text_sm">Node.js + Express，采用 RESTful + MVC 结构，所有接口以 /api 为前缀，统一返回 code / msg / data 结构，服务端口为 9929。</p>
+          </div>
+          <div class="fu_panel">
+            <svg class="fu_icon" aria-hidden="true" style="color:var(--fu-accent);width:22px;height:22px;"><use href="fonts/icons.svg#fu-icon-earth"></use></svg>
+            <h3 class="fu_serif" style="font-size:20px;margin:12px 0 8px;">数据库</h3>
+            <p class="fu_muted fu_text_sm">MySQL 存储用户、令牌、分类、影像、故事、收藏与评论等业务数据，字符集为 utf8mb4，表与字段统一使用 fu_ 前缀。</p>
+          </div>
+        </div>
+
+        <div class="fu_table_wrap" style="margin-top:28px;">
+          <table class="fu_table">
+            <thead>
+              <tr>
+                <th>层次</th>
+                <th>技术选型</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>前端</strong></td>
+                <td>原生 HTML / CSS / JavaScript</td>
+                <td>无框架、无 CDN，静态资源全部本地存放</td>
+              </tr>
+              <tr>
+                <td><strong>后端</strong></td>
+                <td>Node.js + Express</td>
+                <td>RESTful + MVC，端口 9929，统一响应结构</td>
+              </tr>
+              <tr>
+                <td><strong>数据库</strong></td>
+                <td>MySQL</td>
+                <td>库名 fu_terra_observatory，utf8mb4 字符集</td>
+              </tr>
+              <tr>
+                <td><strong>登录鉴权</strong></td>
+                <td>Bearer Token</td>
+                <td>令牌有效期 7 天，请求头携带 Authorization</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="fu_section">
+      <div class="fu_container fu_container_narrow">
+        <div class="fu_sec_head">
+          <div>
+            <span class="fu_eyebrow">Credits / 制作说明</span>
+            <h2>课程作品</h2>
+          </div>
+        </div>
+        <div class="fu_panel">
+          <p class="fu_muted fu_text_sm" style="margin-bottom:12px;">
+            本站为《高级网页设计Ⅰ》三级项目作品，站点名称「地球观测站 / TERRA OBSERVATORY」，版式与信息架构参考国际地球观测类科普站点的通用做法，所有文案、图片命名与数据库设计均为本项目原创。
+          </p>
+          <p class="fu_muted fu_text_sm" style="margin-bottom:12px;">姓名：傅若涵 · 学号：24001010929 · 时间：2026-12-03</p>
+          <p class="fu_muted fu_text_sm">如对内容有疑问或建议，欢迎在影像与故事详情页留下评论。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+</body>
+</html>

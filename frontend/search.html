@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+全站搜索：关键词检索，影像 / 故事双 tab 结果展示
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="地球观测站全站搜索：一次检索同时返回卫星影像与地球故事。">
+  <title>全站搜索 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="search">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main">
+    <section class="fu_page_head">
+      <div class="fu_container">
+        <nav class="fu_breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <span>全站搜索</span>
+        </nav>
+        <span class="fu_eyebrow">Search / 全站搜索</span>
+        <h1>检索影像与故事</h1>
+        <p>输入观测主题、地点或卫星名称，一次检索同时返回卫星影像与科普故事。</p>
+
+        <form class="fu_search_bar" id="fu_search_form" role="search" style="max-width:640px;margin-top:28px;">
+          <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-search"></use></svg>
+          <input type="search" id="fu_search_input" placeholder="例如：冰川、野火、台风、城市灯光" aria-label="全站搜索关键词">
+          <button class="fu_btn fu_btn_primary fu_btn_sm" type="submit">搜索</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="fu_section" style="padding-top:0;">
+      <div class="fu_container">
+        <div class="fu_filter_bar" style="gap:20px;">
+          <div class="fu_tabs" id="fu_search_tabs" role="tablist" aria-label="搜索结果类型">
+            <button class="fu_tab fu_tab_active" type="button" role="tab" data-fu-tab="images" aria-selected="true">
+              影像 <span class="fu_chip_count" id="fu_tab_image_count">0</span>
+            </button>
+            <button class="fu_tab" type="button" role="tab" data-fu-tab="stories" aria-selected="false">
+              故事 <span class="fu_chip_count" id="fu_tab_story_count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="fu_result_bar" id="fu_search_anchor" style="scroll-margin-top:100px;">
+          <span id="fu_search_summary">输入关键词后开始搜索</span>
+        </div>
+
+        <div id="fu_search_images_panel" role="tabpanel">
+          <div class="fu_grid fu_grid_4" id="fu_search_images">
+            <div class="fu_empty" style="grid-column:1 / -1;">
+              <span class="fu_empty_icon"><svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-search"></use></svg></span>
+              <h3>输入关键词开始搜索</h3>
+              <p>可以尝试「冰川」「野火」「台风」「城市」等观测主题。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="fu_search_stories_panel" class="fu_hidden" role="tabpanel">
+          <div class="fu_story_list" id="fu_search_stories"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_search.js"></script>
+</body>
+</html>

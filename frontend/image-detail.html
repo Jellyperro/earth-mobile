@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+影像详情：大图、元信息、收藏、AI 解读与页内评论
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="查看卫星影像详情：拍摄卫星、地点、时间、浏览量、收藏与 AI 解读。">
+  <title>影像详情 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="image-detail">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main">
+    <section class="fu_detail_head">
+      <div class="fu_container">
+        <nav class="fu_breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <a href="images.html">影像库</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <span id="fu_breadcrumb_title">影像详情</span>
+        </nav>
+
+        <div class="fu_detail_layout" id="fu_detail_layout">
+          <div class="fu_detail_media" id="fu_detail_media">
+            <div class="fu_skeleton" id="fu_detail_media_skeleton" style="position:absolute;inset:0;"></div>
+            <img id="fu_detail_image" class="fu_hidden" alt="卫星影像大图">
+          </div>
+
+          <div class="fu_detail_side">
+            <span class="fu_eyebrow" id="fu_detail_category">卫星影像</span>
+            <h1 class="fu_detail_title" id="fu_detail_title">正在接收影像…</h1>
+
+            <dl class="fu_meta_list">
+              <div class="fu_meta_item">
+                <dt>Satellite / 拍摄卫星</dt>
+                <dd id="fu_detail_satellite">—</dd>
+              </div>
+              <div class="fu_meta_item">
+                <dt>Captured / 拍摄时间</dt>
+                <dd id="fu_detail_captured">—</dd>
+              </div>
+              <div class="fu_meta_item">
+                <dt>Location / 拍摄地点</dt>
+                <dd id="fu_detail_location">—</dd>
+              </div>
+              <div class="fu_meta_item">
+                <dt>Views / 浏览量</dt>
+                <dd id="fu_detail_views">—</dd>
+              </div>
+              <div class="fu_meta_item">
+                <dt>Favorites / 收藏数</dt>
+                <dd id="fu_detail_likes">—</dd>
+              </div>
+              <div class="fu_meta_item">
+                <dt>Category / 分类</dt>
+                <dd><a id="fu_detail_category_link" href="images.html">—</a></dd>
+              </div>
+            </dl>
+
+            <p class="fu_detail_desc" id="fu_detail_desc">正在加载影像简介…</p>
+
+            <div class="fu_detail_actions">
+              <button class="fu_btn fu_btn_secondary" type="button" id="fu_fav_btn">收藏影像</button>
+              <button class="fu_btn fu_btn_primary" type="button" id="fu_ai_btn">生成 AI 解读</button>
+            </div>
+
+            <div class="fu_ai_box fu_hidden" id="fu_ai_box">
+              <div class="fu_ai_box_head">
+                <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-satellite"></use></svg>
+                AI Interpretation / AI 解读
+              </div>
+              <p class="fu_ai_text" id="fu_ai_text"></p>
+              <p class="fu_ai_hint fu_hidden" id="fu_ai_hint">当前为本地解读模式：未配置大模型密钥或调用超时，已使用本地模板生成解读。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fu_section" style="padding-top:0;">
+      <div class="fu_container">
+        <div id="fu_comments_mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_image_detail.js"></script>
+</body>
+</html>

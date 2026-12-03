@@ -1,153 +1,172 @@
 <!DOCTYPE html>
-<!-- 姓名：傅若涵 | 学号：24001010929 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+首页：全屏地球主视觉、推荐轮播、分类联动、精选影像、最新故事与数据条
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>户外生态自然科普 · 傅若涵</title>
-  <meta name="description" content="户外生态自然科普网站，收录森林、湿地、高山、水生等生态分类下的物种与科普文章。">
+  <meta name="description" content="地球观测站 TERRA OBSERVATORY：从轨道高度回望蓝色行星，浏览卫星影像与地球故事。">
+  <title>地球观测站 / TERRA OBSERVATORY</title>
   <link rel="stylesheet" href="css/fu_style.css">
 </head>
-<body>
-  <canvas id="fu_canvas" class="fu_canvas"></canvas>
+<body data-fu-page="home">
+  <div id="fu_header_mount"></div>
 
-  <div class="fu_page">
-    <header class="fu_header">
-      <div class="fu_header_inner">
-        <a class="fu_brand" href="index.html">
-          <span class="fu_brand_mark">生态</span>
-          <span class="fu_brand_text">户外生态自然科普</span>
-        </a>
-        <nav class="fu_nav">
-          <a href="index.html" class="fu_active">首页</a>
-          <a href="species.html">物种图鉴</a>
-          <a href="articles.html">科普文章</a>
-        </nav>
+  <main class="fu_main">
+    <!-- 首屏主视觉 -->
+    <section class="fu_hero" id="fu_hero">
+      <img class="fu_hero_bg" src="images/fu_hero_earth.jpg" alt="从轨道高度俯瞰地球">
+      <canvas class="fu_hero_canvas" id="fu_star_canvas" aria-hidden="true"></canvas>
+      <div class="fu_hero_overlay"></div>
+
+      <div class="fu_hero_inner">
+        <p class="fu_hero_eyebrow fu_fade_up">TERRA OBSERVATORY</p>
+        <h1 class="fu_hero_title fu_fade_up" style="animation-delay:0.1s">地球观测站</h1>
+        <p class="fu_hero_sub fu_fade_up" style="animation-delay:0.2s">
+          从约七百公里的轨道高度回望蓝色行星，在卫星影像的纹理里，读懂大气、海洋、冰川与人类活动的每一次呼吸。
+        </p>
+        <div class="fu_hero_actions fu_fade_up" style="animation-delay:0.3s">
+          <a class="fu_btn fu_btn_primary" href="images.html">浏览影像库 →</a>
+          <a class="fu_btn fu_btn_secondary" href="stories.html">阅读地球故事</a>
+        </div>
       </div>
-    </header>
 
-    <main>
-      <section class="fu_hero">
-        <div class="fu_hero_bg"></div>
-        <div class="fu_hero_mask"></div>
-        <div class="fu_hero_inner">
-          <span class="fu_eyebrow">Nature Ecology</span>
-          <h1 class="fu_hero_title">走进山野<br>读懂自然</h1>
-          <p class="fu_hero_sub">
-            从秦岭的竹林到长江的激流，从高山的流石滩到夜里的昆虫世界。
-            这里记录了中国典型生态系统中的物种与观察方法，也记录了我们与自然相处的分寸。
-          </p>
-          <div class="fu_hero_meta">
-            <span class="fu_meta_item">姓名<strong>傅若涵</strong></span>
-            <span class="fu_meta_item">学号<strong>24001010929</strong></span>
-            <span class="fu_meta_item">项目名称<strong>户外生态自然科普</strong></span>
-            <span class="fu_meta_item">项目类别<strong>自选 · 生态科普站</strong></span>
+      <a class="fu_hero_scroll" href="#fu_home_body">
+        <span>Scroll</span>
+        <span class="fu_hero_scroll_line"></span>
+      </a>
+    </section>
+
+    <div id="fu_home_body">
+      <!-- 数据条 -->
+      <section class="fu_stat_strip" aria-label="站点数据总览">
+        <div class="fu_stat_strip_inner">
+          <div class="fu_stat_strip_item">
+            <div class="fu_stat_strip_num"><span id="fu_stat_images">—</span><small>张</small></div>
+            <div class="fu_stat_strip_label">Images / 卫星影像</div>
+          </div>
+          <div class="fu_stat_strip_item">
+            <div class="fu_stat_strip_num"><span id="fu_stat_stories">—</span><small>篇</small></div>
+            <div class="fu_stat_strip_label">Stories / 地球故事</div>
+          </div>
+          <div class="fu_stat_strip_item">
+            <div class="fu_stat_strip_num"><span id="fu_stat_categories">—</span><small>类</small></div>
+            <div class="fu_stat_strip_label">Categories / 观测分类</div>
+          </div>
+          <div class="fu_stat_strip_item">
+            <div class="fu_stat_strip_num"><span id="fu_stat_topics">8</span><small>个</small></div>
+            <div class="fu_stat_strip_label">Topics / 精选专题</div>
           </div>
         </div>
       </section>
 
+      <!-- 编辑推荐轮播 -->
       <section class="fu_section">
-        <div class="fu_section_head">
-          <div>
-            <h2 class="fu_section_title">页面导航</h2>
-            <p class="fu_section_desc">站点已完成的内容入口，点击卡片即可进入对应页面。</p>
-          </div>
-          <span class="fu_link_more">共 3 个页面</span>
-        </div>
-
-        <div class="fu_nav_cards">
-          <a class="fu_nav_card fu_reveal" href="species.html">
-            <img class="fu_nav_card_img" src="images/fu_species_panda.jpg" alt="物种图鉴">
-            <div class="fu_nav_card_body">
-              <span class="fu_nav_card_tag">SPECIES ATLAS</span>
-              <h3 class="fu_nav_card_title">物种图鉴</h3>
-              <p class="fu_nav_card_text">按森林、湿地、高山、水生等生态分类浏览物种档案，查看栖息地、保护级别与科普介绍。</p>
-              <span class="fu_nav_card_arrow">进入图鉴 →</span>
+        <div class="fu_container">
+          <div class="fu_sec_head">
+            <div>
+              <span class="fu_eyebrow">Editor's Pick / 编辑推荐</span>
+              <h2>本周值得凝视的轨道视角</h2>
+              <p>从浏览量最高的影像中挑选五幅，每一幅都记录着行星表面正在发生的变化。</p>
             </div>
-          </a>
+            <a class="fu_sec_link" href="images.html">进入影像库 →</a>
+          </div>
 
-          <a class="fu_nav_card fu_reveal" href="articles.html">
-            <img class="fu_nav_card_img" src="images/fu_article_weather.jpg" alt="科普文章">
-            <div class="fu_nav_card_body">
-              <span class="fu_nav_card_tag">FIELD NOTES</span>
-              <h3 class="fu_nav_card_title">科普文章</h3>
-              <p class="fu_nav_card_text">观鸟、夜观、地质观察与气象识读，来自山野一线的户外观察笔记与实用方法。</p>
-              <span class="fu_nav_card_arrow">阅读文章 →</span>
+          <div class="fu_carousel" id="fu_carousel">
+            <div class="fu_loading"><span class="fu_loading_dot"></span><span class="fu_loading_dot"></span><span class="fu_loading_dot"></span><span>正在接收轨道影像</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分类 + 精选影像 -->
+      <section class="fu_section" style="padding-top:0;">
+        <div class="fu_container">
+          <div class="fu_sec_head">
+            <div>
+              <span class="fu_eyebrow">Categories / 分类浏览</span>
+              <h2>按观测主题阅读行星</h2>
+              <p id="fu_category_desc">八类观测主题覆盖地球全景、大气与气候、野火监测、海洋与水体、冰川与极地、火山与地质、城市与人类、极光与夜空。</p>
             </div>
-          </a>
-        </div>
+            <a class="fu_sec_link" id="fu_category_all_link" href="images.html">查看全部影像 →</a>
+          </div>
 
-        <div class="fu_info_box" style="margin-top: 24px;">
-          <div class="fu_info_row">
-            <span class="fu_info_label">已完成页面</span>
-            <span>
-              <a href="index.html" style="color: var(--fu_accent);">index.html · 首页</a>
-              &nbsp;|&nbsp;
-              <a href="species.html" style="color: var(--fu_accent);">species.html · 物种图鉴</a>
-              &nbsp;|&nbsp;
-              <a href="articles.html" style="color: var(--fu_accent);">articles.html · 科普文章</a>
-            </span>
+          <div class="fu_tabs" id="fu_category_tabs">
+            <div class="fu_tab fu_tab_active"><button class="fu_tab_btn" type="button">全部主题</button></div>
+          </div>
+
+          <div class="fu_grid fu_grid_3" id="fu_featured_grid" style="margin-top:32px;">
+            <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+            <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+            <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
           </div>
         </div>
       </section>
 
-      <section class="fu_section" style="padding-top: 0;">
-        <div class="fu_stats fu_reveal">
-          <div class="fu_stat">
-            <div class="fu_stat_value" id="fu_stat_category">--</div>
-            <div class="fu_stat_label">生态分类</div>
+      <!-- 最新故事 -->
+      <section class="fu_section" style="background:#0b1017;border-top:1px solid var(--fu-line);border-bottom:1px solid var(--fu-line);">
+        <div class="fu_container">
+          <div class="fu_sec_head">
+            <div>
+              <span class="fu_eyebrow">Stories / 地球故事</span>
+              <h2>影像背后的科学叙事</h2>
+              <p>把遥感影像翻译成可以阅读的文字，理解每一次颜色变化背后的自然过程。</p>
+            </div>
+            <a class="fu_sec_link" href="stories.html">阅读全部故事 →</a>
           </div>
-          <div class="fu_stat">
-            <div class="fu_stat_value" id="fu_stat_species">--</div>
-            <div class="fu_stat_label">收录物种</div>
-          </div>
-          <div class="fu_stat">
-            <div class="fu_stat_value" id="fu_stat_article">--</div>
-            <div class="fu_stat_label">科普文章</div>
-          </div>
-          <div class="fu_stat">
-            <div class="fu_stat_value" id="fu_stat_view">--</div>
-            <div class="fu_stat_label">累计阅读</div>
+
+          <div class="fu_grid fu_grid_stories" id="fu_story_grid">
+            <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+            <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+            <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
           </div>
         </div>
       </section>
 
-      <section class="fu_section" style="padding-top: 0;">
-        <div class="fu_section_head">
-          <div>
-            <h2 class="fu_section_title">精选物种</h2>
-            <p class="fu_section_desc">按浏览热度挑选的四个物种档案。</p>
+      <!-- 站点导航入口 -->
+      <section class="fu_section">
+        <div class="fu_container">
+          <div class="fu_sec_head">
+            <div>
+              <span class="fu_eyebrow">Navigate / 站点导航</span>
+              <h2>继续探索地球观测站</h2>
+            </div>
           </div>
-          <a class="fu_link_more" href="species.html">查看全部 →</a>
-        </div>
-        <div class="fu_grid" id="fu_latest_species">
-          <div class="fu_empty">正在加载精选物种...</div>
+          <div class="fu_grid fu_grid_4">
+            <a class="fu_panel fu_nav_card" href="images.html">
+              <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-camera"></use></svg>
+              <h3>影像库</h3>
+              <p>按分类与关键词检索卫星影像，查看拍摄卫星、地点与时间。</p>
+              <span class="fu_nav_card_more">浏览影像 →</span>
+            </a>
+            <a class="fu_panel fu_nav_card" href="stories.html">
+              <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-bookmark"></use></svg>
+              <h3>地球故事</h3>
+              <p>阅读影像背后的科学叙事，理解行星表面正在发生的变化。</p>
+              <span class="fu_nav_card_more">阅读故事 →</span>
+            </a>
+            <a class="fu_panel fu_nav_card" href="search.html">
+              <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-search"></use></svg>
+              <h3>全站搜索</h3>
+              <p>一次检索同时返回影像与故事结果，快速定位感兴趣的内容。</p>
+              <span class="fu_nav_card_more">开始搜索 →</span>
+            </a>
+            <a class="fu_panel fu_nav_card" href="about.html">
+              <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-earth"></use></svg>
+              <h3>关于本站</h3>
+              <p>了解站点定位、数据来源、内容分类与技术实现方式。</p>
+              <span class="fu_nav_card_more">了解站点 →</span>
+            </a>
+          </div>
         </div>
       </section>
+    </div>
+  </main>
 
-      <section class="fu_section" style="padding-top: 0;">
-        <div class="fu_section_head">
-          <div>
-            <h2 class="fu_section_title">最新文章</h2>
-            <p class="fu_section_desc">最近发布的户外观察笔记。</p>
-          </div>
-          <a class="fu_link_more" href="articles.html">查看全部 →</a>
-        </div>
-        <div class="fu_article_list" id="fu_latest_articles">
-          <div class="fu_empty">正在加载最新文章...</div>
-        </div>
-      </section>
-    </main>
+  <div id="fu_footer_mount"></div>
 
-    <footer class="fu_footer">
-      <div class="fu_footer_inner">
-        <span>户外生态自然科普 · 傅若涵 · 24001010929</span>
-        <span>课程实践项目 · 原生 HTML / CSS / JavaScript</span>
-      </div>
-    </footer>
-  </div>
-
-  <script src="js/fu_api.js"></script>
+  <script src="js/fu_common.js"></script>
   <script src="js/fu_canvas.js"></script>
   <script src="js/fu_index.js"></script>
 </body>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+影像库：分类 chips、关键词搜索、搜索历史、影像卡片网格与分页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="地球观测站影像库：按分类与关键词检索卫星影像，查看拍摄卫星、地点与时间。">
+  <title>影像库 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="images">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main">
+    <section class="fu_page_head">
+      <div class="fu_container">
+        <nav class="fu_breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <span>影像库</span>
+        </nav>
+        <span class="fu_eyebrow">Image Archive / 影像库</span>
+        <h1>卫星影像库</h1>
+        <p>从地球全景到城市灯光，按观测主题与关键词检索卫星影像，查看每一幅画面的拍摄卫星、地点与时间。</p>
+      </div>
+    </section>
+
+    <section class="fu_section" style="padding-top:0;">
+      <div class="fu_container">
+        <div class="fu_filter_bar">
+          <span class="fu_filter_label">分类</span>
+          <div class="fu_filter_group" id="fu_category_chips">
+            <button class="fu_chip fu_chip_active" type="button">全部影像</button>
+          </div>
+          <div class="fu_filter_search">
+            <form class="fu_search_bar" id="fu_image_search_form" role="search">
+              <svg class="fu_icon" aria-hidden="true"><use href="fonts/icons.svg#fu-icon-search"></use></svg>
+              <input type="search" id="fu_image_search_input" placeholder="搜索标题、拍摄地点或卫星名称" aria-label="搜索影像">
+              <button class="fu_btn fu_btn_primary fu_btn_sm" type="submit">搜索</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="fu_search_history fu_hidden" id="fu_search_history"></div>
+
+        <div class="fu_result_bar" id="fu_list_anchor" style="scroll-margin-top:100px;">
+          <span id="fu_result_text">正在加载影像…</span>
+          <span class="fu_text_sm">每页 8 条 · 按发布时间展示</span>
+        </div>
+
+        <div class="fu_grid fu_grid_4" id="fu_image_grid">
+          <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+          <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+          <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+          <div class="fu_skeleton_card"><div class="fu_skeleton fu_skeleton_media"></div><div class="fu_skeleton fu_skeleton_line"></div><div class="fu_skeleton fu_skeleton_line"></div></div>
+        </div>
+
+        <div id="fu_image_pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_images.js"></script>
+</body>
+</html>

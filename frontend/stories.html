@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+地球故事：分类筛选、横向故事列表与分页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="地球故事：阅读卫星影像背后的科学叙事，按观测主题筛选科普文章。">
+  <title>地球故事 / 地球观测站</title>
+  <link rel="stylesheet" href="css/fu_style.css">
+</head>
+<body data-fu-page="stories">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main">
+    <section class="fu_page_head">
+      <div class="fu_container">
+        <nav class="fu_breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <span>地球故事</span>
+        </nav>
+        <span class="fu_eyebrow">Stories / 地球故事</span>
+        <h1>影像背后的科学叙事</h1>
+        <p>把卫星影像翻译成可以阅读的文字。从野火季的烟柱到冰川退缩的十年记录，理解行星表面正在发生的变化。</p>
+      </div>
+    </section>
+
+    <section class="fu_section" style="padding-top:0;">
+      <div class="fu_container">
+        <div class="fu_filter_bar">
+          <span class="fu_filter_label">分类</span>
+          <div class="fu_filter_group" id="fu_story_category_chips">
+            <button class="fu_chip fu_chip_active" type="button">全部故事</button>
+          </div>
+        </div>
+
+        <div class="fu_result_bar" id="fu_story_anchor" style="scroll-margin-top:100px;">
+          <span id="fu_story_result_text">正在加载故事…</span>
+          <span class="fu_text_sm">每页 6 篇 · 按发布时间倒序</span>
+        </div>
+
+        <div class="fu_story_list" id="fu_story_list">
+          <div class="fu_skeleton_card" style="display:grid;grid-template-columns:300px 1fr;">
+            <div class="fu_skeleton" style="min-height:200px;"></div>
+            <div style="padding:30px;"><div class="fu_skeleton" style="height:16px;margin-bottom:14px;"></div><div class="fu_skeleton" style="height:12px;width:60%;"></div></div>
+          </div>
+          <div class="fu_skeleton_card" style="display:grid;grid-template-columns:300px 1fr;">
+            <div class="fu_skeleton" style="min-height:200px;"></div>
+            <div style="padding:30px;"><div class="fu_skeleton" style="height:16px;margin-bottom:14px;"></div><div class="fu_skeleton" style="height:12px;width:60%;"></div></div>
+          </div>
+        </div>
+
+        <div id="fu_story_pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_stories.js"></script>
+</body>
+</html>
