@@ -205,21 +205,21 @@
       (fuActionHtml || '') + '</div>';
   }
 
-  /* ---------- 页头 ---------- */
+  /* ---------- 页头（双行导航，参考国际地球观测站点布局） ---------- */
   function fu_render_header(fuActiveKey) {
     var fuMount = document.getElementById('fu_header_mount');
     if (!fuMount) {
       return;
     }
 
-    var fuNavItems = [
+    var fuSubItems = [
       { fuKey: 'home', fuLabel: '首页', fuHref: 'index.html' },
       { fuKey: 'images', fuLabel: '影像库', fuHref: 'images.html' },
       { fuKey: 'stories', fuLabel: '地球故事', fuHref: 'stories.html' },
-      { fuKey: 'about', fuLabel: '关于', fuHref: 'about.html' }
+      { fuKey: 'search', fuLabel: '全站搜索', fuHref: 'search.html' }
     ];
 
-    var fuNavHtml = fuNavItems.map(function (fuItem) {
+    var fuSubHtml = fuSubItems.map(function (fuItem) {
       return '<a class="fu_nav_link' + (fuItem.fuKey === fuActiveKey ? ' fu_nav_link_active' : '') +
         '" href="' + fuItem.fuHref + '">' + fuItem.fuLabel + '</a>';
     }).join('');
@@ -255,27 +255,93 @@
 
     fuMount.innerHTML =
       '<header class="fu_header' + (fuActiveKey === 'home' ? '' : ' fu_header_solid') + '" id="fu_header">' +
-        '<div class="fu_header_inner">' +
-          '<a class="fu_logo" href="index.html" aria-label="地球观测站首页">' +
-            '<span class="fu_logo_mark">' + fu_icon('earth') + '</span>' +
-            '<span class="fu_logo_text"><span class="fu_logo_cn">地球观测站</span><span class="fu_logo_en">Terra Observatory</span></span>' +
-          '</a>' +
-          '<nav class="fu_nav" aria-label="主导航">' + fuNavHtml + '</nav>' +
-          '<div class="fu_header_right">' +
-            '<a class="fu_header_icon" href="search.html" aria-label="全站搜索" title="全站搜索">' + fu_icon('search') + '</a>' +
-            fuAuthHtml +
-            '<button class="fu_header_menu" type="button" id="fu_header_menu_btn" aria-label="展开导航">' + fu_icon('menu') + '</button>' +
+        '<div class="fu_topbar">' +
+          '<div class="fu_topbar_left">' +
+            '<a class="fu_explore" href="images.html"><span class="fu_explore_plus">+</span>探索</a>' +
+            '<form class="fu_topsearch" id="fu_topsearch" role="search">' +
+              '<input id="fu_topsearch_input" type="search" placeholder="搜索..." maxlength="30" autocomplete="off" aria-label="站内搜索">' +
+              '<button type="submit" aria-label="开始搜索">' + fu_icon('search') + '</button>' +
+            '</form>' +
           '</div>' +
+          '<a class="fu_emblem" href="index.html" aria-label="地球观测站首页" title="地球观测站">' + fu_icon('earth') + '</a>' +
+          '<div class="fu_topbar_right">' +
+            '<div class="fu_menu_item">' +
+              '<button class="fu_menubtn" type="button" aria-expanded="false">影像专题<i class="fu_caret"></i></button>' +
+              '<div class="fu_menu" id="fu_topic_menu_top"><a href="images.html">全部影像</a></div>' +
+            '</div>' +
+            '<a class="fu_toplink" href="stories.html">地球故事</a>' +
+            '<div class="fu_menu_item">' +
+              '<button class="fu_menubtn" type="button" aria-expanded="false">更多内容<i class="fu_caret"></i></button>' +
+              '<div class="fu_menu">' +
+                '<a href="search.html">全站搜索</a>' +
+                '<a href="profile.html">我的主页</a>' +
+                '<a href="about.html">关于本站</a>' +
+              '</div>' +
+            '</div>' +
+            fuAuthHtml +
+          '</div>' +
+        '</div>' +
+        '<div class="fu_subbar">' +
+          '<nav class="fu_subnav" aria-label="站点导航">' +
+            fuSubHtml +
+            '<div class="fu_menu_item fu_submenu_item">' +
+              '<button class="fu_menubtn" type="button" aria-expanded="false">主题<i class="fu_caret"></i></button>' +
+              '<div class="fu_menu" id="fu_topic_menu"><a href="images.html">全部影像</a></div>' +
+            '</div>' +
+            '<a href="about.html">关于</a>' +
+          '</nav>' +
         '</div>' +
       '</header>';
 
-    var fuHeader = document.getElementById('fu_header');
-    var fuMenuBtn = document.getElementById('fu_header_menu_btn');
-    if (fuMenuBtn) {
-      fuMenuBtn.addEventListener('click', function () {
-        fuHeader.classList.toggle('fu_nav_open');
+    var fuSearchForm = document.getElementById('fu_topsearch');
+    if (fuSearchForm) {
+      fuSearchForm.addEventListener('submit', function (fuEvent) {
+        fuEvent.preventDefault();
+        var fuKeyword = document.getElementById('fu_topsearch_input').value.trim();
+        fuWindow.location.href = fuKeyword ? 'search.html?keyword=' + encodeURIComponent(fuKeyword) : 'search.html';
       });
     }
+
+    var fuMenuButtons = document.querySelectorAll('.fu_menubtn');
+    Array.prototype.forEach.call(fuMenuButtons, function (fuBtn) {
+      fuBtn.addEventListener('click', function (fuEvent) {
+        fuEvent.stopPropagation();
+        var fuItem = fuBtn.parentNode;
+        var fuWasOpen = fuItem.classList.contains('fu_open');
+        Array.prototype.forEach.call(fuMenuButtons, function (fuOther) {
+          fuOther.parentNode.classList.remove('fu_open');
+          fuOther.setAttribute('aria-expanded', 'false');
+        });
+        if (!fuWasOpen) {
+          fuItem.classList.add('fu_open');
+          fuBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+    document.addEventListener('click', function (fuEvent) {
+      if (!fuEvent.target.closest('.fu_menu_item')) {
+        Array.prototype.forEach.call(fuMenuButtons, function (fuBtn) {
+          fuBtn.parentNode.classList.remove('fu_open');
+          fuBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    fu_request('/api/categories').then(function (fuData) {
+      var fuList = (fuData && fuData.fu_list) || [];
+      var fuMenuHtml = '<a href="images.html">全部影像</a>' + fuList.map(function (fuCategory) {
+        return '<a href="images.html?categoryId=' + fuCategory.fu_id + '">' +
+          fu_escape(fuCategory.fu_name) + '<small>' + (fuCategory.fu_image_count || 0) + '</small></a>';
+      }).join('');
+      ['fu_topic_menu', 'fu_topic_menu_top'].forEach(function (fuId) {
+        var fuBox = document.getElementById(fuId);
+        if (fuBox) {
+          fuBox.innerHTML = fuMenuHtml;
+        }
+      });
+    }).catch(function (fuErr) {
+      console.error('[加载影像专题菜单失败]', fuErr);
+    });
 
     var fuUserWrap = document.getElementById('fu_user');
     var fuUserBtn = document.getElementById('fu_user_btn');
