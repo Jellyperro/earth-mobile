@@ -280,18 +280,18 @@
       fuSidebar.innerHTML =
         '<div class="fu_sidebar_brand">' +
           '<span class="fu_sidebar_brand_mark">' + fu_admin_icon('earth') + '</span>' +
-          '<span class="fu_sidebar_brand_text"><strong>地球观测站</strong><small>管理端</small></span>' +
+          '<span class="fu_sidebar_brand_text"><strong>地球观测站</strong><small>管理控制台</small></span>' +
         '</div>' +
         '<nav class="fu_sidebar_group" aria-label="管理菜单">' +
-          '<p class="fu_sidebar_title">Management / 管理</p>' + fuMenuHtml +
+          '<p class="fu_sidebar_title">Management / 内容管理</p>' + fuMenuHtml +
         '</nav>' +
         '<div class="fu_sidebar_group">' +
-          '<p class="fu_sidebar_title">Site / 站点</p>' +
+          '<p class="fu_sidebar_title">System / 站点与账号</p>' +
           '<a class="fu_sidebar_link" href="../index.html">' + fu_admin_icon('earth') + '<span>返回前台</span></a>' +
           '<button class="fu_sidebar_link fu_sidebar_logout" type="button" id="fu_admin_logout_side">' +
             fu_admin_icon('logout') + '<span>退出登录</span></button>' +
         '</div>' +
-        '<div class="fu_sidebar_foot">TERRA OBSERVATORY<br>Management Console</div>';
+        '<div class="fu_sidebar_foot">TERRA OBSERVATORY<br>ADMIN CONSOLE · v1.0</div>';
     }
 
     var fuNickname = (fuUser && (fuUser.fu_nickname || fuUser.fu_username)) || '管理员';
@@ -299,10 +299,14 @@
     if (fuTopbar) {
       fuTopbar.innerHTML =
         '<div class="fu_admin_topbar_left">' +
-          '<span class="fu_admin_topbar_eyebrow">Management / 管理端</span>' +
-          '<h1 id="fu_admin_page_title">' + fu_escape(fuTitle || '管理端') + '</h1>' +
+          '<span class="fu_admin_topbar_eyebrow">Control Console / 管理控制台</span>' +
+          '<div class="fu_admin_topbar_row">' +
+            '<h1 id="fu_admin_page_title">' + fu_escape(fuTitle || '管理端') + '</h1>' +
+            '<span class="fu_admin_live"><i></i>鉴权已通过</span>' +
+          '</div>' +
         '</div>' +
         '<div class="fu_admin_topbar_right">' +
+          '<a class="fu_admin_backsite" href="../index.html">返回前台 ↗</a>' +
           '<div class="fu_admin_admin">' +
             '<span class="fu_admin_avatar">' + fu_escape(String(fuNickname).slice(0, 1)) + '</span>' +
             '<span class="fu_admin_admin_meta"><strong>' + fu_escape(fuNickname) + '</strong><small>管理员</small></span>' +

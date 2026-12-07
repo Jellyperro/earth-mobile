@@ -4480,3 +4480,249 @@ input, textarea, select {
 .fu_hero {
   padding-top: var(--fu-header-h);
 }
+
+/* ========== 25 管理控制台专属主题（与前台明确区分） ========== */
+body[data-fu-admin-page] {
+  background: #060b10;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+body[data-fu-admin-page] .fu_admin_layout {
+  background: #060b10;
+}
+
+body[data-fu-admin-page] .fu_sidebar {
+  width: 248px;
+  background: #091118;
+  border-right: 1px solid rgba(79, 184, 166, 0.18);
+}
+
+body[data-fu-admin-page] .fu_sidebar_brand {
+  border-bottom: 1px solid rgba(79, 184, 166, 0.16);
+  padding-bottom: 18px;
+}
+
+body[data-fu-admin-page] .fu_sidebar_brand strong {
+  font-family: var(--fu-font-sans);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+body[data-fu-admin-page] .fu_sidebar_brand small {
+  color: #4fb8a6;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+}
+
+body[data-fu-admin-page] .fu_sidebar_brand_mark {
+  border-radius: 3px;
+  border-color: rgba(79, 184, 166, 0.4);
+  color: #7fe3d2;
+}
+
+body[data-fu-admin-page] .fu_sidebar_title {
+  color: #4fb8a6;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+body[data-fu-admin-page] .fu_sidebar_link {
+  position: relative;
+  border-radius: 2px;
+  font-size: 13px;
+  color: #b7c6cf;
+}
+
+body[data-fu-admin-page] .fu_sidebar_link:hover {
+  color: #fff;
+  background: rgba(79, 184, 166, 0.07);
+}
+
+body[data-fu-admin-page] .fu_sidebar_link_active {
+  color: #9ff0e2;
+  background: rgba(79, 184, 166, 0.12);
+}
+
+body[data-fu-admin-page] .fu_sidebar_link_active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  background: #4fb8a6;
+}
+
+body[data-fu-admin-page] .fu_sidebar_foot {
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #43606c;
+}
+
+body[data-fu-admin-page] .fu_admin_topbar {
+  background: #091118;
+  border-bottom: 1px solid rgba(79, 184, 166, 0.18);
+  padding: 16px 32px;
+}
+
+body[data-fu-admin-page] .fu_admin_topbar_eyebrow {
+  color: #4fb8a6;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+}
+
+body[data-fu-admin-page] .fu_admin_topbar_row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+body[data-fu-admin-page] .fu_admin_topbar_left h1,
+body[data-fu-admin-page] .fu_admin_main h1,
+body[data-fu-admin-page] .fu_admin_main h2,
+body[data-fu-admin-page] .fu_admin_main h3 {
+  font-family: var(--fu-font-sans);
+  letter-spacing: 0.02em;
+}
+
+body[data-fu-admin-page] .fu_admin_topbar_left h1 {
+  font-size: 21px;
+}
+
+.fu_admin_live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 10px;
+  border: 1px solid rgba(79, 184, 166, 0.35);
+  border-radius: 999px;
+  color: #7fbfae;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.fu_admin_live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4fb8a6;
+  animation: fu_admin_pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes fu_admin_pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(79, 184, 166, 0.45);
+  }
+
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 0 6px rgba(79, 184, 166, 0);
+  }
+}
+
+.fu_admin_backsite {
+  padding: 5px 12px;
+  border: 1px solid #2a3a44;
+  color: #8fb3c9;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.fu_admin_backsite:hover {
+  color: #fff;
+  border-color: #4fb8a6;
+}
+
+body[data-fu-admin-page] .fu_admin_main {
+  padding: 26px 32px 44px;
+}
+
+body[data-fu-admin-page] .fu_stat_card {
+  position: relative;
+  background: #0a141b;
+  border: 1px solid rgba(79, 184, 166, 0.14);
+  border-radius: 4px;
+}
+
+body[data-fu-admin-page] .fu_stat_card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(79, 184, 166, 0.7), transparent);
+}
+
+body[data-fu-admin-page] .fu_stat_card_value {
+  font-family: Consolas, "SFMono-Regular", monospace;
+  color: #e2fbf5;
+  letter-spacing: 0.02em;
+}
+
+body[data-fu-admin-page] .fu_stat_card_label {
+  color: #7f9aa8;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+body[data-fu-admin-page] .fu_table th {
+  background: #0a141b;
+  color: #7f9aa8;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+body[data-fu-admin-page] .fu_table td,
+body[data-fu-admin-page] .fu_table th {
+  border-bottom-color: rgba(79, 184, 166, 0.1);
+}
+
+body[data-fu-admin-page] .fu_table tbody tr:hover td {
+  background: rgba(79, 184, 166, 0.05);
+}
+
+body[data-fu-admin-page] .fu_btn_primary {
+  background: #4fb8a6;
+  border-color: #4fb8a6;
+  color: #04120f;
+}
+
+body[data-fu-admin-page] .fu_btn_primary:hover {
+  background: #3fa294;
+  border-color: #3fa294;
+  color: #04120f;
+}
+
+body[data-fu-admin-page] input:focus,
+body[data-fu-admin-page] select:focus,
+body[data-fu-admin-page] textarea:focus {
+  border-color: rgba(79, 184, 166, 0.6);
+}
+
+body[data-fu-admin-page] .fu_admin_badge_on {
+  color: #9ff0e2;
+  border-color: rgba(79, 184, 166, 0.4);
+  background: rgba(79, 184, 166, 0.1);
+}
+
+body[data-fu-admin-page] .fu_admin_denied {
+  background: #060b10;
+}
+
+@media (max-width: 960px) {
+  body[data-fu-admin-page] .fu_admin_main,
+  body[data-fu-admin-page] .fu_admin_topbar {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .fu_admin_backsite {
+    display: none;
+  }
+}
