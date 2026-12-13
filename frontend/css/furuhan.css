@@ -5209,3 +5209,152 @@ body[data-fu-admin-page] .fu_admin_denied {
     display: none;
   }
 }
+
+/* ========== 28 iconfont 图标字体（源文件：font/iconfont.*，已复制到 fonts/） ========== */
+@font-face {
+  font-family: "fu-iconfont";
+  src: url("../fonts/iconfont.woff2") format("woff2"),
+       url("../fonts/iconfont.woff") format("woff"),
+       url("../fonts/iconfont.ttf") format("truetype");
+  font-display: swap;
+}
+
+.fu_iconfont {
+  font-family: "fu-iconfont" !important;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fu_if_senlin:before { content: "\e639"; }
+.fu_if_senlin3:before { content: "\e63a"; }
+.fu_if_langdu:before { content: "\e6c9"; }
+.fu_if_dianzan:before { content: "\e600"; }
+.fu_if_haian:before { content: "\e69c"; }
+.fu_if_shanchu:before { content: "\e642"; }
+.fu_if_weixin:before { content: "\e601"; }
+.fu_if_hubo:before { content: "\e632"; }
+.fu_if_laoshu:before { content: "\e77e"; }
+.fu_if_wode:before { content: "\e69b"; }
+.fu_if_xinzeng:before { content: "\e7e4"; }
+.fu_if_shouye:before { content: "\e67e"; }
+.fu_if_huoshanhui:before { content: "\e602"; }
+.fu_if_faxian:before { content: "\e8af"; }
+.fu_if_shidi:before { content: "\e68c"; }
+.fu_if_xiliu:before { content: "\e640"; }
+.fu_if_account:before { content: "\e630"; }
+.fu_if_sousuo:before { content: "\e614"; }
+.fu_if_shanchu1:before { content: "\ea90"; }
+.fu_if_bingchuan:before { content: "\e6d6"; }
+
+/* 图标在现有模块中的尺寸与配色 */
+.fu_hero_actions .fu_iconfont {
+  margin-right: 8px;
+  font-size: 15px;
+}
+
+.fu_stat_strip_label .fu_iconfont {
+  margin-right: 7px;
+  font-size: 13px;
+  color: var(--fu-accent);
+}
+
+.fu_nav_card > .fu_iconfont {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 26px;
+  color: var(--fu-accent);
+}
+
+.fu_header_auth .fu_iconfont {
+  margin-right: 5px;
+  font-size: 13px;
+}
+
+/* 生态观测主题入口 */
+.fu_eco_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.fu_eco_card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--fu-line);
+  border-radius: var(--fu-radius);
+  background: var(--fu-panel);
+  transition: transform 0.3s var(--fu-ease), border-color 0.3s ease, background 0.3s ease;
+}
+
+.fu_eco_card:hover {
+  transform: translateY(-2px);
+  border-color: var(--fu-accent-line);
+  background: #151d27;
+}
+
+.fu_eco_icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--fu-line-strong);
+  background: var(--fu-accent-soft);
+  color: var(--fu-accent);
+  font-size: 22px;
+}
+
+.fu_eco_body strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fu-text);
+}
+
+.fu_eco_body small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fu-dim);
+}
+
+@media (max-width: 1100px) {
+  .fu_eco_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 页脚关注与分享 */
+.fu_footer_social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fu_footer_social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--fu-line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--fu-muted);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.fu_footer_social a:hover {
+  color: var(--fu-accent);
+  border-color: var(--fu-accent-line);
+}

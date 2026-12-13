@@ -249,7 +249,7 @@
     } else {
       fuAuthHtml =
         '<div class="fu_header_auth">' +
-          '<a href="login.html">登录</a>' +
+          '<a href="login.html"><i class="fu_iconfont fu_if_account" aria-hidden="true"></i>登录</a>' +
           '<span class="fu_header_divider">/</span>' +
           '<a class="fu_header_cta" href="register.html">注册</a>' +
         '</div>';
@@ -396,6 +396,9 @@
                 '<span class="fu_logo_text"><span class="fu_logo_cn">地球观测站</span><span class="fu_logo_en">Terra Observatory</span></span>' +
               '</a>' +
               '<p class="fu_footer_desc">从轨道高度回望蓝色行星，浏览卫星影像、阅读科普故事，理解遥感影像背后的科学信息。</p>' +
+              '<div class="fu_footer_social">' +
+                '<a href="about.html"><i class="fu_iconfont fu_if_weixin" aria-hidden="true"></i>微信公众号</a>' +
+              '</div>' +
             '</div>' +
             '<div>' +
               '<p class="fu_footer_title">探索</p>' +
