@@ -1,6 +1,7 @@
 /**
  * 姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 影像库脚本：分类筛选、关键词搜索、搜索历史（localStorage）、分页
+ * 2026-12-12 增补：卡片「找相似」入口与 aHash 相似影像结果面板
  */
 
 (function (fuWindow) {
@@ -8,6 +9,8 @@
 
   var fuHistoryKey = 'fu_search_history';
   var fuCategories = [];
+  var fuCurrentList = [];
+  var fuSimilarPool = null;
   var fuState = {
     page: 1,
     pageSize: 8,
@@ -210,6 +213,7 @@
       }
 
       var fuList = fuData.fu_list || [];
+      fuCurrentList = fuList;
       if (!fuList.length) {
         fuGrid.innerHTML = fu_empty_html(
           '没有找到匹配的影像',
@@ -219,7 +223,7 @@
         fu_bind_empty_reset();
       } else {
         fuGrid.innerHTML = fuList.map(function (fuItem) {
-          return fu_image_card_html(fuItem);
+          return fu_image_card_html(fuItem, { fuSimilar: true });
         }).join('');
       }
 
@@ -242,10 +246,83 @@
     }
   }
 
+  /* ---------- 找相似（aHash） ---------- */
+  async function fu_load_similar_pool() {
+    if (fuSimilarPool) {
+      return fuSimilarPool;
+    }
+
+    var fuMerged = [];
+    var fuSeen = {};
+
+    function fu_push(fuItem) {
+      var fuSrc = fuItem && fuItem.fu_image;
+      if (!fuSrc || fuSeen[fuSrc]) {
+        return;
+      }
+      fuSeen[fuSrc] = true;
+      fuMerged.push(fuItem);
+    }
+
+    fuCurrentList.forEach(fu_push);
+    try {
+      var fuData = await fu_request('/api/images?page=1&pageSize=50');
+      (fuData.fu_list || []).forEach(fu_push);
+    } catch (fuErr) {
+      console.error('[找相似] 全量影像加载失败，改用当前页影像', fuErr);
+    }
+
+    fuSimilarPool = fuMerged;
+    console.log('[找相似] 候选影像数量', fuSimilarPool.length);
+    return fuSimilarPool;
+  }
+
+  async function fu_run_similar(fuButton) {
+    var fuSrc = fuButton.getAttribute('data-fu-similar-src') || '';
+    var fuTitle = fuButton.getAttribute('data-fu-similar-title') || '该影像';
+
+    if (!fuSrc) {
+      fu_toast('该影像缺少图片地址，无法计算相似度', 'error');
+      return;
+    }
+
+    var fuOriginalHtml = fuButton.innerHTML;
+    fuButton.disabled = true;
+    fuButton.innerHTML = '<span>计算中…</span>';
+
+    try {
+      var fuList = await fu_load_similar_pool();
+      await fu_ahash_load(fuSrc);
+      fu_open_similar_modal(fuSrc, fuTitle, fuList);
+    } catch (fuErr) {
+      console.error('[找相似] 计算失败', fuSrc, fuErr);
+      fu_toast('相似影像计算失败，请稍后重试', 'error');
+    } finally {
+      fuButton.disabled = false;
+      fuButton.innerHTML = fuOriginalHtml;
+    }
+  }
+
   /* ---------- 事件绑定 ---------- */
   function fu_bind_events() {
     var fuForm = document.getElementById('fu_image_search_form');
     var fuInput = document.getElementById('fu_image_search_input');
+
+    var fuGrid = document.getElementById('fu_image_grid');
+    if (fuGrid) {
+      fuGrid.addEventListener('click', function (fuEvent) {
+        var fuSimilarBtn = fuEvent.target.closest('[data-fu-similar-src]');
+        if (!fuSimilarBtn) {
+          return;
+        }
+        fuEvent.preventDefault();
+        fuEvent.stopPropagation();
+        if (fuSimilarBtn.disabled) {
+          return;
+        }
+        fu_run_similar(fuSimilarBtn);
+      });
+    }
 
     if (fuForm) {
       fuForm.addEventListener('submit', function (fuEvent) {

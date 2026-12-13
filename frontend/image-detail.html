@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-影像详情：大图、元信息、收藏、AI 解读与页内评论
+影像详情：大图、元信息、收藏、AI 解读、页内评论与相似影像推荐
 -->
 <html lang="zh-CN">
 <head>
@@ -87,11 +87,24 @@
         <div id="fu_comments_mount"></div>
       </div>
     </section>
+
+    <section class="fu_section" style="padding-top:0;">
+      <div class="fu_container">
+        <section class="fu_similar_section">
+          <div class="fu_similar_section_head">
+            <h2>相似影像推荐</h2>
+            <span class="fu_text_sm">浏览器端 8×8 均值哈希（aHash）本地计算</span>
+          </div>
+          <div class="fu_similar_grid" id="fu_similar_grid"></div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <div id="fu_footer_mount"></div>
 
   <script src="js/fu_common.js"></script>
+  <script src="js/fu_ahash.js"></script>
   <script src="js/fu_image_detail.js"></script>
 </body>
 </html>

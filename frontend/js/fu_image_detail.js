@@ -1,6 +1,7 @@
 /**
  * 姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 影像详情脚本：详情加载、收藏联动、AI 解读、评论区
+ * 2026-12-12 增补：底部「相似影像推荐」区块（Canvas aHash 异步计算）
  */
 
 (function (fuWindow) {
@@ -68,6 +69,38 @@
     fuImage.src = fuData.fu_image || '';
 
     document.title = (fuData.fu_title || '影像详情') + ' / 地球观测站';
+
+    fu_load_similar();
+  }
+
+  /* ---------- 相似影像推荐（aHash，异步计算不阻塞主内容） ---------- */
+  async function fu_load_similar() {
+    var fuGrid = document.getElementById('fu_similar_grid');
+    if (!fuGrid || !fuImageData) {
+      return;
+    }
+
+    fuGrid.innerHTML = fu_loading_html('正在计算相似影像');
+
+    try {
+      var fuData = await fu_request('/api/images?page=1&pageSize=50');
+      var fuList = fuData.fu_list || [];
+      var fuResults = await fu_find_similar(fuImageData.fu_image, fuList, 4);
+
+      if (!fuResults.length) {
+        console.error('[相似影像] 没有可用的相似结果', fuImageData.fu_image);
+        fuGrid.innerHTML = fu_empty_html('暂无相似影像', '没有可比较的影像指纹，可稍后刷新页面重试。');
+        return;
+      }
+
+      fuGrid.innerHTML = fuResults.map(function (fuRow) {
+        var fuItem = fu_similar_find_item(fuList, fuRow.fu_src) || {};
+        return fu_similar_card_html(fuRow.fu_src, fuItem.fu_title, fuItem.fu_id, fuRow.fu_score);
+      }).join('');
+    } catch (fuErr) {
+      console.error('[相似影像] 计算失败', fuErr);
+      fuGrid.innerHTML = fu_empty_html('暂无相似影像', '相似影像计算失败，请稍后刷新页面重试。');
+    }
   }
 
   async function fu_load_detail() {
