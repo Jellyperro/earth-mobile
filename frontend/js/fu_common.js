@@ -1,6 +1,7 @@
 /**
  * 姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 全站公共脚本：请求封装、登录态、格式化、页头页脚注入、卡片与评论组件
+ * 2026-12-12 增补：影像卡片支持「找相似」按钮（fuOpts.fuSimilar）；导航加入「AI 问答」入口
  */
 
 (function (fuWindow) {
@@ -216,7 +217,8 @@
       { fuKey: 'home', fuLabel: '首页', fuHref: 'index.html' },
       { fuKey: 'images', fuLabel: '影像库', fuHref: 'images.html' },
       { fuKey: 'stories', fuLabel: '地球故事', fuHref: 'stories.html' },
-      { fuKey: 'search', fuLabel: '全站搜索', fuHref: 'search.html' }
+      { fuKey: 'search', fuLabel: '全站搜索', fuHref: 'search.html' },
+      { fuKey: 'ai', fuLabel: 'AI 问答', fuHref: 'ai.html' }
     ];
 
     var fuSubHtml = fuSubItems.map(function (fuItem) {
@@ -274,6 +276,7 @@
               '<button class="fu_menubtn" type="button" aria-expanded="false">更多内容<i class="fu_caret"></i></button>' +
               '<div class="fu_menu">' +
                 '<a href="search.html">全站搜索</a>' +
+                '<a href="ai.html">AI 问答</a>' +
                 '<a href="profile.html">我的主页</a>' +
                 '<a href="about.html">关于本站</a>' +
               '</div>' +
@@ -468,12 +471,15 @@
       '<span>' + fu_icon('earth') + fu_escape(fuItem.fu_location) + '</span>' : '';
     var fuTag = fuItem.fu_category_name ?
       '<span class="fu_card_tag">' + fu_escape(fuItem.fu_category_name) + '</span>' : '';
+    var fuSimilarBtn = fuOpts.fuSimilar ?
+      '<button class="fu_card_similar_btn" type="button" data-fu-similar-src="' + fu_escape(fuItem.fu_image || '') +
+        '" data-fu-similar-title="' + fu_escape(fuTitle) + '">' + fu_icon('search') + '<span>找相似</span></button>' : '';
 
     return '<a class="fu_media_card" href="image-detail.html?id=' + encodeURIComponent(fuItem.fu_id) + '"' +
       (fuOpts.fuStyle ? ' style="' + fu_escape(fuOpts.fuStyle) + '"' : '') + '>' +
         '<div class="fu_card_media">' +
           '<img src="' + fu_escape(fuItem.fu_image || '') + '" alt="' + fu_escape(fuTitle) + '" loading="lazy">' +
-          fuTag +
+          fuTag + fuSimilarBtn +
         '</div>' +
         '<div class="fu_card_body">' +
           '<h3 class="fu_card_title">' + fu_escape(fuTitle) + '</h3>' +

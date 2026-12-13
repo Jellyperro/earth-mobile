@@ -1386,3 +1386,104 @@
 
 - 说明：`fu_recent_days` 固定返回最近 7 天（含当天），无数据补 0，`fu_date` 格式为 `MM-DD`。
 - 修改时间：2026-12-03
+
+---
+
+## 2026-12-12 新增 AI 问答接口（对话式）
+
+> 新增 `controllers/fu_ai_controller.js` 中的 `fu_ai_chat`，并在 `routes/fu_ai_routes.js` 注册 `POST /chat`。
+> 该接口公开访问，无需登录令牌；与 `/api/ai/interpret` 共用同一个 `/api/ai` 路由前缀。
+
+#### 35. 对话式 AI 问答
+
+- 接口路径：`/api/ai/chat`
+- HTTP 方法：`POST`
+- 是否登录：否（公开访问，无需 `Authorization` 请求头）
+- 请求参数（application/json）：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| messages | array | 是 | 对话消息数组，1-20 条 |
+| messages[].role | string | 是 | 仅允许 `user` 或 `assistant` |
+| messages[].content | string | 是 | 单条 1-1000 字（首尾空白会被去除） |
+| — | — | — | 全部消息内容总长度不超过 6000 字 |
+
+- 请求示例：
+
+```json
+{ "messages": [{ "role": "user", "content": "什么是藻华？" }] }
+```
+
+- 多轮请求示例：
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "什么是藻华？" },
+    { "role": "assistant", "content": "藻华是水体中浮游藻类大量繁殖的现象……" },
+    { "role": "user", "content": "它在卫星影像上是什么颜色？" }
+  ]
+}
+```
+
+- 成功响应示例（调用大模型成功）：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "fu_answer": "藻华是水体中浮游藻类短时间大量繁殖形成的现象，在卫星影像上常表现为成片、边界模糊的绿色或蓝绿色条带……",
+    "fu_mode": "llm"
+  }
+}
+```
+
+- 成功响应示例（未配置密钥 / 超时 / 调用失败，回退本地知识库）：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "fu_answer": "藻华是水体中浮游藻类在短时间内大量繁殖的现象。卫星影像上常表现为海面或湖面成片、边界较模糊的绿色、蓝绿色甚至褐红色条带……",
+    "fu_mode": "local"
+  }
+}
+```
+
+- 失败示例（参数不合法）：
+
+```json
+{ "code": 400, "msg": "messages 必须是数组", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "messages 需包含 1-20 条对话消息", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "第 2 条消息的 role 只能是 user 或 assistant", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "第 1 条消息内容需为 1-1000 字", "data": null }
+```
+
+```json
+{ "code": 400, "msg": "对话总长度不能超过 6000 字", "data": null }
+```
+
+- 失败示例（限流）：
+
+```json
+{ "code": 429, "msg": "提问过于频繁，请稍后再试：同一 IP 每分钟最多 15 次", "data": null }
+```
+
+- 说明：
+  - 服务端追加 system 提示：助手为「地球观测站」中文科普助手，只回答与地球观测、卫星影像、自然地理、本站内容相关的问题，回答控制在 300 字以内，不得编造站外数据。
+  - 大模型调用使用 `.env` 中的 `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL`，请求 `${LLM_BASE_URL}/chat/completions`，`AbortController` 超时 15 秒。
+  - 本地兜底按关键词匹配预设回答，覆盖藻华、冰川、野火、火山、飓风、极光、卫星、收藏、后台等主题；全部未命中时统一提示「当前为本地知识库模式，可先浏览影像库与地球故事」。
+  - 限流基于内存 Map，同一 IP 每分钟最多 15 次，超限返回 `code=429`；服务重启后计数清空。
+  - 密钥只从环境变量读取，错误仅写入服务端 `console.error`，响应体中不包含任何密钥信息。
+- 修改时间：2026-12-12

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-12 | 大模型：DeepSeek-V4.1-Flash
+AI 问答：对话式地球观测助手，支持推荐问题、多轮上下文与本地历史恢复
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="地球观测站 AI 问答：基于大模型的卫星影像与地球科学问答，回答仅供学习参考。">
+  <title>AI 问答 / 地球观测助手 · 地球观测站</title>
+  <link rel="stylesheet" href="css/furuhan.css">
+</head>
+<body data-fu-page="ai">
+  <div id="fu_header_mount"></div>
+
+  <main class="fu_main">
+    <section class="fu_page_head">
+      <div class="fu_container">
+        <nav class="fu_breadcrumb" aria-label="面包屑">
+          <a href="index.html">首页</a>
+          <span class="fu_breadcrumb_sep">/</span>
+          <span>AI 问答</span>
+        </nav>
+        <span class="fu_eyebrow">Assistant / AI 问答</span>
+        <h1>AI 问答 / 地球观测助手</h1>
+        <p>基于大模型的卫星影像与地球科学问答，回答仅供学习参考。可以询问影像中的现象、成像方式与站点内容，助手会把话题限定在地球观测的范围之内。</p>
+      </div>
+    </section>
+
+    <section class="fu_section" style="padding-top:56px;">
+      <div class="fu_container fu_container_narrow">
+        <div class="fu_chat_panel">
+          <div class="fu_chat_panel_head">
+            <div class="fu_chat_panel_title">
+              <span class="fu_chat_panel_dot" aria-hidden="true"></span>
+              轨道问答 · 对话仅保存在本机浏览器
+            </div>
+            <button class="fu_chat_clear_btn" type="button" id="fu_chat_clear">清空对话</button>
+          </div>
+
+          <div class="fu_chat_confirm fu_hidden" id="fu_chat_confirm" role="alertdialog" aria-label="清空对话确认">
+            <p>确定清空当前对话？清空后无法恢复。</p>
+            <div class="fu_chat_confirm_actions">
+              <button class="fu_btn fu_btn_secondary fu_btn_sm" type="button" id="fu_chat_confirm_no">取消</button>
+              <button class="fu_btn fu_btn_primary fu_btn_sm" type="button" id="fu_chat_confirm_yes">确认清空</button>
+            </div>
+          </div>
+
+          <div class="fu_chat_stream" id="fu_chat_stream" aria-live="polite"></div>
+
+          <form class="fu_chat_composer" id="fu_chat_form" novalidate>
+            <label class="fu_sr_only" for="fu_chat_input">输入你的问题</label>
+            <textarea class="fu_textarea fu_chat_input" id="fu_chat_input" maxlength="1000" rows="2"
+              placeholder="例如：什么是藻华？它为什么会出现在卫星图上？"></textarea>
+            <div class="fu_chat_composer_foot">
+              <span class="fu_chat_count" id="fu_chat_count">0 / 1000</span>
+              <span class="fu_chat_tip">Enter 发送 · Shift + Enter 换行</span>
+              <button class="fu_btn fu_btn_primary fu_btn_sm" type="submit" id="fu_chat_send">发送</button>
+            </div>
+          </form>
+        </div>
+
+        <p class="fu_chat_note">助手回答由大模型生成，可能不准确；未配置大模型密钥或调用失败时会退回本地知识库模式，内容仅覆盖站内常见的观测主题。</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="fu_footer_mount"></div>
+
+  <script src="js/fu_common.js"></script>
+  <script src="js/fu_ai_chat.js"></script>
+</body>
+</html>
