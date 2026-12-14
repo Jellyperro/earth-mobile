@@ -1,45 +1,46 @@
 @echo off
 chcp 936 >nul
-REM ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ | Ñ§ï¿½Å£ï¿½24001010929 | Ê±ï¿½ä£º2026-11-30 | ï¿½ï¿½Ä£ï¿½Í£ï¿½DeepSeek-V4.1-Flash
+REM ÐÕÃû£º¸µÈôº­ | Ñ§ºÅ£º24001010929 | Ê±¼ä£º2026-12-13 | ´óÄ£ÐÍ£ºDeepSeek-V4.1-Flash
+REM Ò»¼üÆô¶¯£º¼ì²éÒÀÀµ¡¢¼ì²é 9929 ·þÎñ×´Ì¬¡¢´ò¿ªÊ×Ò³
 setlocal enabledelayedexpansion
-title ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¬ï¿½ï¿½È»ï¿½ï¿½ï¿½ï¿½ - ï¿½ï¿½Ä¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+title µØÇò¹Û²âÕ¾ TERRA OBSERVATORY - ÏîÄ¿Æô¶¯Æ÷
 cd /d "%~dp0"
 
 echo ==================================================
-echo   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¬ï¿½ï¿½È»ï¿½ï¿½ï¿½ï¿½  -  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 24001010929
+echo   µØÇò¹Û²âÕ¾ TERRA OBSERVATORY - Ñ§ºÅ 24001010929
 echo ==================================================
 echo.
 
 if not exist "backend\node_modules" (
-    echo [1/3] Î´ï¿½ï¿½âµ½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú°ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½ cnpm ...
+    echo [1/3] Î´¼ì²âµ½ºó¶ËÒÀÀµ£¬ÕýÔÚ°²×°£¨ÓÅÏÈ cnpm£©...
     pushd backend
     call cnpm i
     if errorlevel 1 (
-        echo cnpm ï¿½ï¿½×°Ê§ï¿½Ü£ï¿½ï¿½ï¿½ï¿½ï¿½ npm ï¿½ï¿½×° ...
+        echo cnpm °²×°Ê§°Ü£¬¸ÄÓÃ npm °²×° ...
         call npm i
     )
     popd
 ) else (
-    echo [1/3] ï¿½ï¿½ï¿½ï¿½ï¿½Ñ°ï¿½×°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×°ï¿½ï¿½ï¿½è¡£
+    echo [1/3] ºó¶ËÒÀÀµÒÑ°²×°£¬Ìø¹ý°²×°²½Öè¡£
 )
 
 echo.
-echo [2/3] ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ï¿½×´Ì¬ ...
-powershell -NoProfile -Command "try { Invoke-WebRequest -UseBasicParsing -Uri 'http://localhost:9929/api/stats/overview' -TimeoutSec 2 | Out-Null; exit 0 } catch { exit 1 }"
+echo [2/3] ¼ì²é·þÎñÔËÐÐ×´Ì¬ ...
+powershell -NoProfile -Command "try { Invoke-WebRequest -UseBasicParsing -Uri 'http://localhost:9929/api/health' -TimeoutSec 2 | Out-Null; exit 0 } catch { exit 1 }"
 if errorlevel 1 (
-    echo ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ë·ï¿½ï¿½ñ£¬¶Ë¿ï¿½ 9929 ...
+    echo ·þÎñÎ´ÔËÐÐ£¬ÕýÔÚ 9929 ¶Ë¿ÚÆô¶¯ ...
     pushd backend
-    start "fu_ecology_server" cmd /k "node app.js"
+    start "µØÇò¹Û²âÕ¾·þÎñ" cmd /k "node app.js"
     popd
-    timeout /t 3 /nobreak >nul
+    timeout /t 4 /nobreak >nul
 ) else (
-    echo ï¿½ï¿½Ë·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ 9929 ï¿½Ë¿ï¿½ï¿½ï¿½ï¿½Ð¡ï¿½
+    echo ·þÎñÒÑÔÚ 9929 ¶Ë¿ÚÔËÐÐÖÐ¡£
 )
 
 echo.
-echo [3/3] ï¿½ï¿½ï¿½Ú´ï¿½Ç°ï¿½ï¿½ï¿½ï¿½Ò³ ...
+echo [3/3] ÕýÔÚ´ò¿ªÊ×Ò³ ...
 start "" "http://localhost:9929/index.html"
 echo.
-echo ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É£ï¿½ï¿½ï¿½ï¿½ñ´°¿ï¿½ï¿½ë±£ï¿½Ö¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø±Õ±ï¿½ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½Í£Ö¹ï¿½ï¿½ï¿½ï¿½
+echo Æô¶¯Íê³É£¬·þÎñ´°¿ÚÇë±£³Ö´ò¿ª£¬¹Ø±Õ´°¿Ú¼´Í£Ö¹·þÎñ¡£
 timeout /t 4 >nul
 endlocal
