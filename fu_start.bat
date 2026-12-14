@@ -1,7 +1,7 @@
 @echo off
 chcp 936 >nul
 REM 姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
-REM 一键启动：检查依赖、检查 9929 状态、以守护模式启动服务、打开首页
+REM 一键启动：检查依赖、打开守护服务窗口、打开首页
 setlocal enabledelayedexpansion
 
 if /i "%~1"=="serve" goto fu_serve
@@ -27,23 +27,19 @@ if not exist "backend\node_modules" (
 )
 
 echo.
-echo [2/3] 检查服务运行状态 ...
-powershell -NoProfile -Command "try { Invoke-WebRequest -UseBasicParsing -Uri 'http://localhost:9929/api/health' -TimeoutSec 2 | Out-Null; exit 0 } catch { exit 1 }"
-if errorlevel 1 (
-    echo 服务未运行，正在打开守护服务窗口 ...
-    start "地球观测站服务" cmd /k call "%~f0" serve
-    timeout /t 5 /nobreak >nul
-) else (
-    echo 服务已在 9929 端口运行中。
-)
+echo [2/3] 正在打开守护服务窗口（标题：地球观测站服务）...
+start "地球观测站服务" cmd /k call "%~f0" serve
+timeout /t 5 /nobreak >nul
 
 echo.
 echo [3/3] 正在打开首页 ...
 start "" "http://localhost:9929/index.html"
 echo.
-echo 启动完成。守护服务窗口会自动重启服务，请保持该窗口打开。
-echo 关闭标题为「地球观测站服务」的窗口，才会真正停止服务。
-timeout /t 6 >nul
+echo 启动完成。桌面上应有两个窗口：
+echo   1. 本窗口（启动器，几秒后自动关闭，属正常）
+echo   2. 标题为「地球观测站服务」的窗口（守护进程，请保持打开）
+echo 关闭服务窗口才会真正停止服务。
+timeout /t 7 >nul
 endlocal
 exit /b 0
 
@@ -58,10 +54,11 @@ echo ==================================================
 :fu_loop
 powershell -NoProfile -Command "try { Invoke-WebRequest -UseBasicParsing -Uri 'http://localhost:9929/api/health' -TimeoutSec 2 | Out-Null; exit 0 } catch { exit 1 }"
 if not errorlevel 1 (
-    echo [守护] 9929 已有服务在运行，5 秒后复查 ...
+    echo [守护] 9929 已有服务在运行，本窗口保持守护，5 秒后复查 ...
     timeout /t 5 /nobreak >nul
     goto fu_loop
 )
+echo [守护] 9929 未检测到服务，正在启动 node app.js ...
 node app.js
 echo.
 echo [守护] 服务进程已退出（退出码 %errorlevel%），3 秒后自动重启 ...
