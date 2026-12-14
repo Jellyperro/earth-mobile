@@ -49,8 +49,8 @@ function fu_build_public_where(fuOptions) {
   }
   if (fuOptions.fuKeyword) {
     const fuLike = `%${fuOptions.fuKeyword}%`;
-    fuWhere.push('(i.fu_title LIKE ? OR i.fu_location LIKE ? OR i.fu_satellite LIKE ?)');
-    fuParams.push(fuLike, fuLike, fuLike);
+    fuWhere.push('(i.fu_title LIKE ? OR i.fu_location LIKE ? OR i.fu_satellite LIKE ? OR i.fu_description LIKE ?)');
+    fuParams.push(fuLike, fuLike, fuLike, fuLike);
   }
   return { fuWhereSql: `WHERE ${fuWhere.join(' AND ')}`, fuParams };
 }
@@ -215,8 +215,8 @@ async function fu_list_admin(fuOptions) {
   }
   if (fuOptions.fuKeyword) {
     const fuLike = `%${fuOptions.fuKeyword}%`;
-    fuWhere.push('(i.fu_title LIKE ? OR i.fu_location LIKE ? OR i.fu_satellite LIKE ?)');
-    fuParams.push(fuLike, fuLike, fuLike);
+    fuWhere.push('(i.fu_title LIKE ? OR i.fu_location LIKE ? OR i.fu_satellite LIKE ? OR i.fu_description LIKE ?)');
+    fuParams.push(fuLike, fuLike, fuLike, fuLike);
   }
   const fuWhereSql = fuWhere.length ? `WHERE ${fuWhere.join(' AND ')}` : '';
   fuParams.push(fuOptions.fuLimit, fuOptions.fuOffset);
@@ -246,8 +246,8 @@ async function fu_count_admin(fuOptions) {
   }
   if (fuOptions.fuKeyword) {
     const fuLike = `%${fuOptions.fuKeyword}%`;
-    fuWhere.push('(fu_title LIKE ? OR fu_location LIKE ? OR fu_satellite LIKE ?)');
-    fuParams.push(fuLike, fuLike, fuLike);
+    fuWhere.push('(fu_title LIKE ? OR fu_location LIKE ? OR fu_satellite LIKE ? OR fu_description LIKE ?)');
+    fuParams.push(fuLike, fuLike, fuLike, fuLike);
   }
   const fuWhereSql = fuWhere.length ? `WHERE ${fuWhere.join(' AND ')}` : '';
   const [fuRows] = await fuPool.query(
