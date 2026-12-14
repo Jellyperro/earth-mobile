@@ -1,4 +1,4 @@
--- 姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-- 姓名：傅若涵 | 学号：24001010929 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
 -- 地球观测站 / TERRA OBSERVATORY 数据库完整重建脚本（数据库：fu_terra_observatory）
 -- 执行顺序：直接整体执行本文件即可完成建库、建表与测试数据插入。
 
@@ -147,16 +147,7 @@ INSERT INTO fu_users (fu_username, fu_password, fu_nickname, fu_email, fu_role, 
 ('fu_user06', 'scrypt$007f2e0436e4ae6c2ab5deddebb59752$c5c4d6ff15c613fa5ab9f8203782217855dfdbd05153b62eca715dbb8c3c68fd96ec5d89ac24cbdf024c95bc88585748987679ef03eb739af1abdc4d275d9efb', '岩浆以外', 'fu_user06@terra-observatory.cn', 'user', '', 1),
 ('fu_user07', 'scrypt$ea47bcc15c1b7940c276e0d8541212f8$0d0bbcca388d7aad30d1d0a345e840dce59036b51466dd98eb6a5b4f2afca835ad7c1f641f993602b1f07240a31613fe8459984967091d12b03875965fa9c00a', '夜航船', 'fu_user07@terra-observatory.cn', 'user', '', 1);
 
--- ===== 插入令牌测试数据（8 条） =====
-INSERT INTO fu_tokens (fu_user_id, fu_token, fu_expires_at) VALUES
-(1, 'cc7cdbe90fc77fc677e40f9014f7e91dddc5c548db17a6ca9de82fde3826eab7', '2027-12-31 23:59:59'),
-(2, '7dda6da4bd72c1da9213925a74104cd43162cfbfee9efea8a352dee3469e667b', '2027-12-31 23:59:59'),
-(3, '68f99e3e7ad3555b58a670d8723cf46ebf76baef966ac92fb364c48c5d2a9a78', '2027-12-31 23:59:59'),
-(4, '5f42706746437d99501703e2fa22b7a8d0de249af2c223c2f931ac511f21805a', '2027-12-31 23:59:59'),
-(5, '6a320f7d104774c02152f2cf0d28d6c333e987f75f126561565d4e3cd45b83d1', '2027-12-31 23:59:59'),
-(6, 'd1016cb89e2483bc6df7441748c39bafff67bb7c4053905b6ed2258199d16ba2', '2027-12-31 23:59:59'),
-(7, '22a659cd907e5ac7503df0b2dad1ade57d18a0f781165896e25d9d55cb989233', '2027-12-31 23:59:59'),
-(8, '2f7129b92b8e4280b67df45aa7dcb81eeb007343a116fae4d360db396af2caaf', '2027-12-31 23:59:59');
+-- ===== 令牌表不插入数据（登录时写入，导出不含运行期令牌） =====
 
 -- ===== 插入分类测试数据（8 条） =====
 INSERT INTO fu_categories (fu_name, fu_slug, fu_description, fu_sort) VALUES
