@@ -39,11 +39,11 @@
 │   ├── controllers/                 # 控制器
 │   ├── routes/                      # 路由
 │   ├── utils/                       # 统一响应与参数工具
-│   ├── fu_interface.md              # 接口变更记录
-│   ├── fu_database.md               # 数据库变更记录（可逐条重建）
-│   ├── fu_terra_observatory.sql     # 完整可执行的重建 SQL
+│   ├── 24001010929-傅若涵-interface.md              # 接口变更记录
+│   ├── 24001010929-傅若涵-database.md               # 数据库变更记录（可逐条重建）
+│   ├── 24001010929-傅若涵.sql     # 完整可执行的重建 SQL
 │   └── .env                         # 数据库凭据（不纳入版本控制）
-├── Furuohan_prompt.md               # 开发指令记录
+├── 24001010929-傅若涵-prompt.md               # 开发指令记录
 ├── AGENTS.md                        # 项目开发规则
 └── README.md
 ```
@@ -85,7 +85,7 @@
    DB_NAME=fu_terra_observatory
    ```
 
-3. 按 `backend/fu_database.md` 中的 SQL 顺序执行（或直接整体执行 `backend/fu_terra_observatory.sql`），完成建库、建表与测试数据插入。
+3. 按 `backend/24001010929-傅若涵-database.md` 中的 SQL 顺序执行（或直接整体执行 `backend/24001010929-傅若涵.sql`），完成建库、建表与测试数据插入。
 
 4. 启动服务：
 
@@ -104,7 +104,7 @@
 { "code": 0, "msg": "提示信息", "data": {} }
 ```
 
-`code = 0` 表示成功，非 0 表示失败。详细接口说明见 `backend/fu_interface.md`。
+`code = 0` 表示成功，非 0 表示失败。详细接口说明见 `backend/24001010929-傅若涵-interface.md`。
 
 健康检查接口 `GET /api/health` 返回：
 
